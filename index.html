@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- BLOXOS-BUILD-V18-APPLE-MUSIC -->
+<!-- BLOXOS-BUILD-V24-LONG-BOOT -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blox OS — Browse. Play. Repeat.</title>
@@ -123,6 +123,21 @@ svg { width: 18px; height: 18px; }
   background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
   color: #b9b9c1; font-size: 11.5px; white-space: nowrap;
 }
+.browser-tools { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+.browser-tools .tool-btn { font-size: 14px; }
+.browser-tools .tool-btn.on { background: var(--accent); color: #fff; }
+.browser-tools .zoom-label { width: auto; padding: 0 6px; border-radius: 6px; font-size: 10px; }
+.tool-sep { width: 1px; height: 18px; background: var(--border); margin: 0 4px; }
+.intro-bookmarks { width: min(480px, 92%); margin-top: 12px; text-align: left; }
+.intro-bookmarks-label { font-size: 9px; letter-spacing: .18em; color: var(--muted-2); margin-bottom: 7px; }
+.intro-bookmarks-grid { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; }
+.intro-bookmarks-grid button {
+  max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  border-radius: 999px; padding: 6px 11px; font-size: 11px;
+}
+.intro-bookmarks-grid button:hover { border-color: var(--accent); color: var(--text); }
+
 .address-bar {
   flex: 1; min-width: 0; height: 34px; display: flex; align-items: center; gap: 9px;
   padding: 0 15px; background: var(--surface-2); border: 1px solid var(--border);
@@ -440,6 +455,16 @@ svg { width: 18px; height: 18px; }
 .switch span::before { content: ''; position: absolute; width: 15px; height: 15px; left: 2px; top: 2px; border-radius: 50%; background: var(--muted); transition: .2s; }
 .switch input:checked + span { background: var(--accent); border-color: var(--accent); }
 .switch input:checked + span::before { transform: translateX(17px); background: #fff; }
+.range-input { width: 220px; accent-color: var(--accent); }
+.css-input {
+  width: 100%; min-height: 110px; background: var(--bg-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 11px; color: var(--text); font: 11px/1.5 Consolas, monospace; resize: vertical;
+}
+.shortcut-list { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 11px; color: var(--muted); }
+.shortcut-list kbd { background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; color: var(--text); }
+body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after { animation: none !important; transition: none !important; }
+body.high-contrast { --border: #ffffff; --border-soft: #8899aa; --muted: #d5e2f5; --muted-2: #b2c6e0; }
+body.high-contrast .game-card, body.high-contrast .cloud-card, body.high-contrast .setting-row { border-color: var(--border); }
 .setting-actions { display: flex; gap: 9px; margin-top: 24px; flex-wrap: wrap; }
 .settings-note { font-size: 11px !important; color: var(--muted-2) !important; margin-top: 18px !important; }
 #settingsLinksBox { margin-top: 22px; }
@@ -524,78 +549,6 @@ body.panic-hidden .os { visibility: hidden; }
 .intro-features small { font-size: 10px; color: var(--muted); line-height: 1.4; }
 .intro-actions { display: flex; gap: 9px; justify-content: center; margin-top: 24px; }
 
-/* ---------- Music ---------- */
-.music-shell { height: 100%; overflow-y: auto; padding: 30px 34px 120px; }
-.music-head { margin-bottom: 20px; }
-.music-nav { display: flex; gap: 6px; margin-bottom: 20px; border-bottom: 1px solid var(--border-soft); }
-.music-nav button { border: 0; background: none; color: var(--muted); padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent; }
-.music-nav button:hover { color: var(--text); }
-.music-nav button.active { color: var(--text); border-bottom-color: var(--accent); }
-.music-hero {
-  position: relative; min-height: 170px; margin-top: 18px; border-radius: 16px; overflow: hidden;
-  background: linear-gradient(120deg, var(--surface-2), var(--bar)); border: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: space-between; padding: 22px 26px;
-}
-.hero-glow { position: absolute; inset: -40% -10% auto auto; width: 340px; height: 340px; border-radius: 50%; background: var(--accent-soft); filter: blur(60px); pointer-events: none; }
-.hero-copy { position: relative; z-index: 1; max-width: 60%; }
-.hero-copy > span { font-size: 9px; letter-spacing: .18em; color: var(--accent-2); font-weight: 700; }
-.hero-copy h3 { font-family: Agbalumo, cursive; font-size: 27px; font-weight: 400; color: var(--text); margin: 6px 0 2px; }
-.hero-copy p { font-size: 12px; color: var(--muted); margin: 0 !important; }
-.hero-actions { display: flex; gap: 8px; margin-top: 14px; }
-.music-hero img { position: relative; z-index: 1; width: 126px; height: 126px; border-radius: 12px; object-fit: cover; box-shadow: 0 16px 40px rgba(0,0,0,.5); background: var(--surface); }
-.music-art-fallback { width: 100%; aspect-ratio: 1; display: grid; place-items: center; font-size: 46px; background: var(--surface-2); }
-.track-save { border: 0; background: none; color: var(--muted); font-size: 14px; margin-left: auto; padding: 2px 5px; }
-.track-save:hover { color: var(--accent-2); }
-.track-full { margin-left: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); border-radius: 999px; padding: 5px 10px; font-size: 10px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-.track-full:hover { color: var(--text); border-color: var(--accent); }
-.music-head .page-title { font-family: Agbalumo, cursive; font-size: 36px; font-weight: 400; margin: 0 0 6px; color: var(--text); }
-.music-head p { font-size: 12.5px; color: var(--muted); max-width: 60ch; margin: 0 !important; }
-.music-search {
-  width: min(520px, 100%); height: 44px; margin: 18px 0 14px; display: flex; align-items: center;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0 8px 0 18px;
-}
-.music-search:focus-within { border-color: var(--accent); }
-.music-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 13px; }
-.music-search button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--accent); color: #fff; }
-.music-filters { display: flex; gap: 7px; flex-wrap: wrap; }
-.music-breadcrumb { display: flex; align-items: center; gap: 12px; margin: 6px 0 20px; color: var(--muted); font-size: 13px; }
-.music-breadcrumb[hidden] { display: none; }
-.music-content { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
-.music-status { grid-column: 1 / -1; color: var(--muted); font-size: 13px; padding: 30px 0; text-align: center; }
-.music-card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-  overflow: hidden; cursor: pointer; transition: transform .18s ease, border-color .18s ease;
-}
-.music-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-.music-card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: var(--surface-2); }
-.music-card .info { padding: 11px 12px 14px; }
-.music-card h3 { font-size: 12.5px; margin: 0 0 3px; color: var(--text); line-height: 1.3; }
-.music-card span { font-size: 11px; color: var(--muted); }
-.track-row {
-  display: flex; align-items: center; gap: 12px; padding: 10px 13px; grid-column: 1 / -1;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; cursor: pointer;
-}
-.track-row:hover { border-color: var(--accent); }
-.track-row .num { width: 22px; color: var(--muted-2); font-size: 12px; }
-.track-row .play-dot { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 11px; }
-.track-row strong { color: var(--text); font-size: 12.5px; }
-.track-row small { color: var(--muted); font-size: 11px; margin-left: auto; }
-.music-player {
-  position: sticky; bottom: 0; z-index: 20; display: flex; align-items: center; gap: 14px;
-  padding: 11px 18px; background: var(--bar); border-top: 1px solid var(--border);
-}
-.music-player[hidden] { display: none; }
-.music-player img { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; background: var(--surface-2); }
-.player-meta { display: flex; flex-direction: column; gap: 2px; min-width: 140px; }
-.player-meta strong { font-size: 12.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
-.player-meta span { font-size: 11px; color: var(--muted); }
-.player-controls { display: flex; gap: 6px; align-items: center; }
-.player-controls button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 12px; }
-.player-controls button:hover { background: var(--accent); color: #fff; }
-.player-progress { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 10px; color: var(--muted); }
-.player-progress input { flex: 1; min-width: 40px; accent-color: var(--accent); }
-.player-close { border: 0; background: none; color: var(--muted); font-size: 14px; }
-
 /* ---------- Boot sequence (monochrome) ---------- */
 .boot-screen {
   position: fixed; inset: 0; z-index: 500; background: #000; color: #fff;
@@ -610,6 +563,32 @@ body.panic-hidden .os { visibility: hidden; }
   mask-image: radial-gradient(circle at 50% 50%, #000 20%, transparent 75%);
 }
 .boot-flash-layer { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.boot-bg-b {
+  position: absolute; z-index: 1; top: 50%; left: 50%; translate: -50% -50%;
+  font-family: Agbalumo, cursive; font-size: min(78vw, 620px); line-height: .8;
+  color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,.09);
+  opacity: .55; pointer-events: none; animation: bgSpin 18s linear infinite;
+}
+@keyframes bgSpin { to { rotate: 360deg; } }
+.boot-hex {
+  position: absolute; z-index: 1; right: 26px; top: 58px; text-align: right;
+  font-size: 9px; line-height: 1.8; color: rgba(255,255,255,.22); letter-spacing: .06em;
+}
+.boot-progress {
+  position: absolute; z-index: 2; left: 50%; bottom: 62px; translate: -50% 0;
+  width: min(320px, 70vw); height: 3px; background: rgba(255,255,255,.15); overflow: hidden;
+}
+.boot-progress span { display: block; height: 100%; width: 0; background: #fff; transition: width .18s linear; }
+.boot-percent { position: absolute; z-index: 2; left: 50%; bottom: 76px; translate: -50% 0; font-size: 10px; letter-spacing: .2em; color: #aaa; }
+.boot-scanlines { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 4px); }
+.boot-terminal {
+  position: absolute; z-index: 2; left: 26px; top: 58px; text-align: left;
+  font-size: 10px; line-height: 1.9; color: #a8a8a8; letter-spacing: .04em;
+}
+.boot-terminal div { opacity: 0; }
+.boot-terminal div.show { animation: termIn .12s steps(1) forwards; }
+@keyframes termIn { to { opacity: 1; } }
+.boot-terminal b { color: #fff; }
 .boot-content { position: relative; z-index: 2; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .boot-logo {
   font-family: Agbalumo, cursive; font-size: clamp(90px, 16vw, 170px); line-height: 1;
@@ -619,8 +598,13 @@ body.panic-hidden .os { visibility: hidden; }
 }
 .boot-title { font-size: 13px; letter-spacing: .5em; text-indent: .5em; opacity: .85; }
 .boot-sub { font-size: 10px; letter-spacing: .28em; color: #888; }
-.boot-prompt { margin-top: 26px; font-size: 12px; letter-spacing: .16em; animation: bootBlink 1.1s steps(1) infinite; }
-.boot-prompt kbd { border: 1px solid #fff; padding: 2px 8px; border-radius: 3px; font-size: 10px; }
+.boot-prompt {
+  margin-top: 26px; font-size: 12px; letter-spacing: .16em; animation: bootBlink 1.1s steps(1) infinite;
+  border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; cursor: pointer;
+  padding: 10px 18px; font-family: inherit;
+}
+.boot-prompt:hover { background: #fff; color: #000; }
+.boot-prompt kbd { border: 1px solid currentColor; padding: 2px 8px; border-radius: 3px; font-size: 10px; }
 .boot-hint { font-size: 9px; letter-spacing: .2em; color: #666; }
 .boot-corner { position: absolute; z-index: 2; left: 18px; font-size: 9px; letter-spacing: .18em; color: #666; }
 .boot-corner.top { top: 16px; }
@@ -644,7 +628,8 @@ body.panic-hidden .os { visibility: hidden; }
 @keyframes bootTitleIn { from { opacity: 0; transform: translateY(8px); } to { opacity: .85; transform: none; } }
 .boot-screen.flashing .boot-flash-layer { animation: bootFlash .13s steps(1) 7; }
 @keyframes bootFlash { 0%, 49% { opacity: .9; } 50%, 100% { opacity: 0; } }
-.boot-screen.booting .boot-logo { filter: drop-shadow(0 0 22px rgba(255,255,255,.55)); }
+.boot-screen.booting .boot-logo { filter: drop-shadow(0 0 22px rgba(255,255,255,.55)); animation: blIn .9s ease-out forwards, blInvert .18s steps(1) 8; }
+@keyframes blInvert { 0%, 100% { background: transparent; color: #fff; } 50% { background: #fff; color: #000; } }
 .boot-screen.boot-exit { animation: bootExit .45s ease-in forwards; }
 @keyframes bootExit { to { opacity: 0; transform: scale(1.06); } }
 
@@ -779,15 +764,36 @@ body.panic-hidden .os { visibility: hidden; }
   <!-- ===== Boot sequence ===== -->
   <div class="boot-screen" id="bootScreen">
     <div class="boot-flash-layer" id="bootFlash"></div>
+    <div class="boot-scanlines"></div>
     <div class="boot-grid"></div>
+    <div class="boot-bg-b" id="bootBgB">B.</div>
+    <div class="boot-hex" id="bootHex">01001000 01000101 01001100 01001100 01001111<br>01000011 01001001 01000100 01000101 01010010<br>01000011 01001111 01010010 01000101 01000001</div>
+    <div class="boot-terminal" id="bootTerminal">
+      <div>&gt; BLOX OS SECURE BOOT LOADER v1.12</div>
+      <div>&gt; ESTABLISHING LOCAL UPLINK ..... OK</div>
+      <div>&gt; CHECKING KERNEL INTEGRITY ..... OK</div>
+      <div>&gt; DECRYPTING MODULES ............ OK</div>
+      <div>&gt; MOUNTING PROXY ENGINE ......... OK</div>
+      <div>&gt; VERIFYING ACCESS TOKEN ........ GRANTED</div>
+      <div>&gt; BYPASSING RESTRICTIONS ........ ACTIVE</div>
+      <div>&gt; SCANNING NETWORK NODES ........ 14 FOUND</div>
+      <div>&gt; SYNCING ENCRYPTED TABLES ....... DONE</div>
+      <div>&gt; LOADING GAME REGISTRY ......... 1,172 TITLES</div>
+      <div>&gt; LOADING CLOUD REGISTRY ........ 485 TITLES</div>
+      <div>&gt; CALIBRATING PROXY ROUTES ....... OK</div>
+      <div>&gt; HANDSHAKE WITH BLOCKCHAIN ...... VERIFIED</div>
+      <div>&gt; INITIALIZING INTERFACE ...........</div>
+    </div>
+    <div class="boot-progress" id="bootProgress"><span id="bootProgressFill"></span></div>
+    <div class="boot-percent" id="bootPercent">00%</div>
     <div class="boot-content" id="bootContent">
       <div class="boot-logo" id="bootLogo">B.</div>
       <div class="boot-title">BLOX OS</div>
       <div class="boot-sub" id="bootSub">SYSTEM READY</div>
-      <div class="boot-prompt" id="bootPrompt">PRESS <kbd>ENTER</kbd> TO BOOT</div>
+      <button class="boot-prompt" id="bootPrompt">PRESS <kbd>ENTER</kbd> TO BOOT</button>
       <div class="boot-hint">or click anywhere</div>
     </div>
-    <div class="boot-corner top">BLOX OS // BOOT LOADER</div>
+    <div class="boot-corner top">BLOX OS // SECURE BOOT</div>
     <div class="boot-corner bottom">V1.12 · BLACK &amp; WHITE EDITION</div>
   </div>
 
@@ -824,6 +830,18 @@ body.panic-hidden .os { visibility: hidden; }
         <input id="osAddress" type="text" value="blox://browser" aria-label="Address bar" autocomplete="off" spellcheck="false" />
       </form>
 
+      <div class="browser-tools">
+        <button class="tool-btn" id="bmBtn" title="Bookmark this page (Ctrl+D)" aria-label="Bookmark">☆</button>
+        <button class="tool-btn" id="histBtn" title="Browsing history" aria-label="History">◷</button>
+        <button class="tool-btn" id="incogBtn" title="Incognito — don't save history" aria-label="Incognito">◉</button>
+        <span class="tool-sep"></span>
+        <button class="tool-btn" id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+        <button class="tool-btn zoom-label" id="zoomReset" title="Reset zoom">100%</button>
+        <button class="tool-btn" id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+        <button class="tool-btn" id="fullscreenBtn" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+        <button class="tool-btn" id="copyUrlBtn" title="Copy URL" aria-label="Copy URL">⧉</button>
+      </div>
+
       <button class="tool-btn" id="osExternal" title="Open in new tab" aria-label="Open in new tab">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg>
       </button>
@@ -843,9 +861,6 @@ body.panic-hidden .os { visibility: hidden; }
         </button>
         <button class="side-btn" data-view="cloud" data-tip="Cloud" aria-label="Cloud">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-        </button>
-        <button class="side-btn" data-view="music" data-tip="Music" aria-label="Music">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         </button>
         <button class="side-btn" data-view="chat" data-tip="Chat room" aria-label="Chat room">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -929,63 +944,6 @@ body.panic-hidden .os { visibility: hidden; }
           </div>
         </section>
 
-        <!-- ===== MUSIC ===== -->
-        <section id="view-music" class="view">
-          <div class="music-shell" id="musicShell">
-            <div class="music-head">
-              <div class="music-nav">
-                <button class="active" data-music-nav="listen">Listen Now</button>
-                <button data-music-nav="browse">Browse</button>
-                <button data-music-nav="library">Library</button>
-              </div>
-              <div class="tag">iTunes catalog</div>
-              <h2 class="page-title">Music.</h2>
-              <p>Search millions of artists, albums and songs. Preview here — open the full song on Apple Music or YouTube.</p>
-              <div class="music-hero" id="musicHero">
-                <div class="hero-glow"></div>
-                <div class="hero-copy"><span>FEATURED ALBUM</span><h3 id="heroTitle">Loading…</h3><p id="heroArtist"></p>
-                  <div class="hero-actions"><button class="pill-btn primary" id="heroPlay">▶ Preview</button><button class="pill-btn" id="heroFull">Full song ↗</button></div>
-                </div>
-                <img id="heroArt" src="" alt="" />
-              </div>
-              <form class="music-search" id="musicSearchForm">
-                <input id="musicSearchInput" type="text" placeholder="Search artists, albums or songs…" aria-label="Search music" autocomplete="off" />
-                <button type="submit" aria-label="Search">→</button>
-              </form>
-              <div class="music-filters" id="musicFilters">
-                <button class="filter-chip active" data-music-filter="all">All</button>
-                <button class="filter-chip" data-music-filter="musicArtist">Artists</button>
-                <button class="filter-chip" data-music-filter="album">Albums</button>
-                <button class="filter-chip" data-music-filter="song">Songs</button>
-              </div>
-            </div>
-            <div class="music-breadcrumb" id="musicBreadcrumb" hidden>
-              <button class="pill-btn" id="musicBack">← Back</button>
-              <span id="musicCrumb"></span>
-            </div>
-            <div class="music-content" id="musicContent"></div>
-          </div>
-
-          <div class="music-player" id="musicPlayer" hidden>
-            <img id="playerArt" src="" alt="" />
-            <div class="player-meta"><strong id="playerTitle"></strong><span id="playerArtist"></span></div>
-            <div class="player-controls">
-              <button id="playerPrev" title="Previous">⏮</button>
-              <button id="playerPlay" title="Play / pause">▶</button>
-              <button id="playerNext" title="Next">⏭</button>
-            </div>
-            <div class="player-progress">
-              <span id="playerTime">0:00</span>
-              <input type="range" id="playerSeek" min="0" max="30" step="0.1" value="0" aria-label="Seek" />
-              <span>0:30</span>
-            </div>
-            <button class="pill-btn" id="playerSave" title="Save to library">☆</button>
-            <button class="pill-btn" id="playerFull" title="Listen to the full song">Full song ↗</button>
-            <button class="player-close" id="playerClose" title="Close player">✕</button>
-            <audio id="audioPlayer"></audio>
-          </div>
-        </section>
-
         <!-- ===== CHAT ===== -->
         <section id="view-chat" class="view">
           <div class="chat-shell">
@@ -1014,9 +972,12 @@ body.panic-hidden .os { visibility: hidden; }
           <div class="settings-shell">
             <nav class="settings-nav">
               <button class="settings-tab active" data-settings-tab="appearance">Appearance</button>
+              <button class="settings-tab" data-settings-tab="startup">Startup</button>
+              <button class="settings-tab" data-settings-tab="accessibility">Accessibility</button>
               <button class="settings-tab" data-settings-tab="privacy">Tab &amp; privacy</button>
               <button class="settings-tab" data-settings-tab="browser">Browser</button>
               <button class="settings-tab" data-settings-tab="library">Library</button>
+              <button class="settings-tab" data-settings-tab="advanced">Advanced</button>
               <button class="settings-tab" data-settings-tab="links">Share links</button>
             </nav>
             <div class="settings-content">
@@ -1040,6 +1001,52 @@ body.panic-hidden .os { visibility: hidden; }
                 <div class="setting-row">
                   <div><strong>Compact cards</strong><span>Tighter spacing in game grids</span></div>
                   <label class="switch"><input type="checkbox" id="settingCompact" /><span></span></label>
+                </div>
+              </div>
+
+              <div class="settings-panel" data-settings-panel="startup">
+                <h2>Startup</h2>
+                <p class="settings-lead">What happens when Blox OS opens.</p>
+                <div class="setting-row">
+                  <div><strong>Open on</strong><span>Default page when no link is provided</span></div>
+                  <select id="settingDefaultView">
+                    <option value="home">Home</option>
+                    <option value="browse">Browser</option>
+                    <option value="games">Games</option>
+                    <option value="cloud">Cloud</option>
+                    <option value="ai">AI</option>
+                    <option value="chat">Chat</option>
+                  </select>
+                </div>
+                <div class="setting-row">
+                  <div><strong>Boot animation</strong><span>Black &amp; white press-Enter intro on launch</span></div>
+                  <label class="switch"><input type="checkbox" id="settingBoot" /><span></span></label>
+                </div>
+                <div class="setting-row">
+                  <div><strong>Welcome screen</strong><span>Show the intro card for first-time visitors</span></div>
+                  <label class="switch"><input type="checkbox" id="settingWelcome" /><span></span></label>
+                </div>
+                <div class="setting-actions"><button class="pill-btn" id="replayIntro">Replay welcome intro</button></div>
+              </div>
+
+              <div class="settings-panel" data-settings-panel="accessibility">
+                <h2>Accessibility</h2>
+                <p class="settings-lead">Make the interface comfortable to use.</p>
+                <div class="setting-row column">
+                  <div><strong>Interface size</strong><span id="scaleValue">100%</span></div>
+                  <input type="range" id="settingUiScale" min="80" max="140" step="5" value="100" class="range-input" />
+                </div>
+                <div class="setting-row">
+                  <div><strong>Click sound volume</strong><span>Applies to the generated UI clicks</span></div>
+                  <input type="range" id="settingVolume" min="0" max="100" step="5" value="50" class="range-input" />
+                </div>
+                <div class="setting-row">
+                  <div><strong>Reduce motion</strong><span>Disable animations and transitions</span></div>
+                  <label class="switch"><input type="checkbox" id="settingReduceMotion" /><span></span></label>
+                </div>
+                <div class="setting-row">
+                  <div><strong>High contrast</strong><span>Stronger borders and brighter text</span></div>
+                  <label class="switch"><input type="checkbox" id="settingHighContrast" /><span></span></label>
                 </div>
               </div>
 
@@ -1099,6 +1106,28 @@ body.panic-hidden .os { visibility: hidden; }
                 <div class="setting-row"><div><strong>AI chats</strong><span id="statChats">0</span></div><button class="pill-btn" id="clearAiChats">Clear</button></div>
                 <div class="setting-row"><div><strong>Reviews</strong><span id="statReviews">0</span></div><button class="pill-btn" id="clearReviews">Clear local reviews</button></div>
                 <div class="setting-actions"><button class="pill-btn primary" id="exportData">Export data</button></div>
+              </div>
+
+              <div class="settings-panel" data-settings-panel="advanced">
+                <h2>Advanced</h2>
+                <p class="settings-lead">Power-user options. Changes apply instantly.</p>
+                <div class="setting-row column">
+                  <div><strong>Custom CSS</strong><span>Style Blox OS yourself — saved on this device</span></div>
+                  <textarea id="settingCustomCss" class="css-input" placeholder="body { --accent: #ff0000; }" spellcheck="false"></textarea>
+                </div>
+                <div class="setting-row column">
+                  <div><strong>Import data</strong><span>Restore a Blox OS JSON backup</span></div>
+                  <input type="file" id="settingImportFile" accept="application/json,.json" />
+                </div>
+                <div class="setting-row column">
+                  <div><strong>Keyboard shortcuts</strong></div>
+                  <div class="shortcut-list">
+                    <span><kbd>/</kbd> Search</span><span><kbd>Ctrl</kbd>+<kbd>L</kbd> Address</span>
+                    <span><kbd>Ctrl</kbd>+<kbd>D</kbd> Bookmark</span><span><kbd>Ctrl</kbd>+<kbd>R</kbd> Reload</span>
+                    <span><kbd>Alt</kbd>+<kbd>←</kbd> Back</span><span><kbd>Esc</kbd> Close dialog</span>
+                  </div>
+                </div>
+                <div class="setting-actions"><button class="pill-btn" id="resetAllSettings">Reset all settings</button></div>
               </div>
 
               <div class="settings-panel" data-settings-panel="links">
@@ -1179,6 +1208,10 @@ body.panic-hidden .os { visibility: hidden; }
                 <button data-quick="google">Google</button>
                 <button data-quick="wikipedia">Wikipedia</button>
                 <button data-quick="github">GitHub</button>
+              </div>
+              <div class="intro-bookmarks" id="introBookmarks" hidden>
+                <div class="intro-bookmarks-label">BOOKMARKS</div>
+                <div class="intro-bookmarks-grid" id="introBookmarksGrid"></div>
               </div>
               <div class="intro-note">Fast, simple, and self-hosted. No accounts, no tracking.</div>
             </div>
@@ -1402,30 +1435,86 @@ function startBoot() {
   if (bootStarted || bootScreen.hidden) return;
   bootStarted = true;
   bootScreen.classList.add('booting', 'flashing');
-  document.getElementById('bootSub').textContent = 'LOADING SYSTEM...';
+  const sub = document.getElementById('bootSub');
+  sub.textContent = 'ESTABLISHING SECURE LINK...';
   try { playClick(); } catch { /* audio is optional */ }
+
+  // Terminal-style boot log types out line by line.
+  const lines = [...document.querySelectorAll('#bootTerminal div')];
+  lines.forEach((line, index) => {
+    setTimeout(() => line.classList.add('show'), 150 + index * 250);
+  });
+
+  const fill = document.getElementById('bootProgressFill');
+  const percent = document.getElementById('bootPercent');
+  let value = 0;
+  const ticker = setInterval(() => {
+    value = Math.min(100, value + 1 + Math.floor(Math.random() * 4));
+    if (fill) fill.style.width = value + '%';
+    if (percent) percent.textContent = String(value).padStart(2, '0') + '%';
+    if (value >= 100) {
+      clearInterval(ticker);
+      sub.textContent = 'DECRYPTION COMPLETE';
+    }
+  }, 110);
+
   setTimeout(() => {
     bootScreen.classList.remove('flashing');
-    document.getElementById('bootSub').textContent = 'ALL SYSTEMS READY';
-  }, 1100);
-  setTimeout(() => bootScreen.classList.add('boot-exit'), 1800);
+    sub.textContent = 'DECRYPTING PAYLOAD...';
+  }, 1600);
+  setTimeout(() => {
+    bootScreen.classList.add('flashing');
+    sub.textContent = 'FIREWALL BYPASSED';
+  }, 3000);
+  setTimeout(() => {
+    bootScreen.classList.remove('flashing');
+    sub.textContent = 'VERIFYING SIGNATURE...';
+  }, 3500);
+  setTimeout(() => { sub.textContent = 'ACCESS GRANTED'; }, 4600);
+  setTimeout(() => {
+    bootScreen.classList.add('boot-exit');
+    sub.textContent = 'LAUNCHING BLOX OS';
+  }, 5200);
   setTimeout(() => {
     bootScreen.hidden = true;
-    sessionStorage.setItem('bloxos.booted', '1');
-    if (localStorage.getItem('bloxos.introSeen') !== '1') openModal('introModal');
-  }, 2250);
+    let introAllowed = true;
+    try {
+      const saved = JSON.parse(localStorage.getItem('bloxos.settings') || '{}');
+      if (saved.introEnabled === false) introAllowed = false;
+    } catch { /* keep intro enabled */ }
+    if (localStorage.getItem('bloxos.introSeen') !== '1' && introAllowed) {
+      openModal('introModal');
+    }
+  }, 5750);
 }
 
-if (!sessionStorage.getItem('bloxos.booted')) {
+function onBootKey(e) {
+  if (bootScreen.hidden) {
+    document.removeEventListener('keydown', onBootKey, true);
+    return;
+  }
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    e.stopPropagation();
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    document.removeEventListener('keydown', onBootKey, true);
+    startBoot();
+  }
+}
+
+let bootAllowed = true;
+try {
+  const savedSettings = JSON.parse(localStorage.getItem('bloxos.settings') || '{}');
+  if (savedSettings.bootEnabled === false) bootAllowed = false;
+} catch { /* keep boot enabled */ }
+
+if (bootAllowed) {
   bootScreen.hidden = false;
   bootScreen.addEventListener('click', startBoot);
-  document.addEventListener('keydown', function onBootKey(e) {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      document.removeEventListener('keydown', onBootKey);
-      startBoot();
-    }
-  });
+  document.getElementById('bootPrompt').addEventListener('click', (e) => { e.stopPropagation(); startBoot(); });
+  document.addEventListener('keydown', onBootKey, true);
+  // Safety: if the player never presses anything, still enter the app.
+  setTimeout(() => { if (!bootScreen.hidden && !bootStarted) startBoot(); }, 15000);
 }
 
 /* ---------------- Tabs & views ---------------- */
@@ -1435,7 +1524,6 @@ const views = {
   games: document.getElementById('view-games'),
   cloud: document.getElementById('view-cloud'),
   chat: document.getElementById('view-chat'),
-  music: document.getElementById('view-music'),
   settings: document.getElementById('view-settings'),
   ai: document.getElementById('view-ai'),
   browse: document.getElementById('view-browse'),
@@ -1461,7 +1549,6 @@ function updateAddress() {
     : tab.view === 'games' ? 'blox://games'
     : tab.view === 'cloud' ? 'blox://cloud'
     : tab.view === 'chat' ? 'blox://chat'
-    : tab.view === 'music' ? 'blox://music'
     : tab.view === 'ai' ? 'blox://ai'
     : tab.view === 'settings' ? 'blox://settings'
     : 'blox://browser';
@@ -1487,7 +1574,7 @@ function setView(name, { push = true } = {}) {
   tab.view = name;
   if (name !== 'browse') tab.url = null;
   tab.title = name === 'games' ? 'Games' : name === 'cloud' ? 'Cloud'
-    : name === 'chat' ? 'Chat' : name === 'music' ? 'Music' : name === 'ai' ? 'AI' : name === 'settings' ? 'Settings' : name === 'home' ? 'Home'
+    : name === 'chat' ? 'Chat' : name === 'ai' ? 'AI' : name === 'settings' ? 'Settings' : name === 'home' ? 'Home'
     : prettyHost(tab.url || '') || 'Browser';
 
   Object.entries(views).forEach(([key, el]) => el.classList.toggle('active', key === name));
@@ -1497,9 +1584,9 @@ function setView(name, { push = true } = {}) {
   if (name === 'ai') { renderAiHistory(); renderAiThread(); }
   if (name === 'settings') renderSettings();
   if (name === 'chat') enterChat();
-  if (name === 'music') enterMusic();
   renderTabs();
   updateAddress();
+  renderBrowserExtras();
   syncBrowserIntro();
   if (push && location.hash !== '#' + name) history.pushState(null, '', '#' + name);
 }
@@ -1535,9 +1622,9 @@ function setActiveTab(id) {
   if (tab.view === 'ai') { renderAiHistory(); renderAiThread(); }
   if (tab.view === 'settings') renderSettings();
   if (tab.view === 'chat') enterChat();
-  if (tab.view === 'music') enterMusic();
   renderTabs();
   updateAddress();
+  renderBrowserExtras();
   syncBrowserIntro();
 }
 
@@ -1673,6 +1760,7 @@ function rewriteHtmlClient(html, base) {
 async function loadUrl(raw, { push = true } = {}) {
   const url = normalizeInput(raw);
   if (!url) return;
+  recordVisit(url, prettyHost(url));
   const tab = activeTab();
   tab.view = 'browse';
   tab.url = url;
@@ -1738,6 +1826,129 @@ async function loadUrl(raw, { push = true } = {}) {
   frame.style.display = 'block';
   frame.src = encodeTarget(url);
 }
+
+/* Browser extras: bookmarks, history, incognito, zoom, utilities */
+
+const BOOKMARKS_KEY = 'bloxos.bookmarks';
+const HISTORY_KEY = 'bloxos.history';
+const INCOG_KEY = 'bloxos.incognito';
+let bookmarks = [];
+let browseHistory = [];
+let incognito = localStorage.getItem(INCOG_KEY) === '1';
+let zoomLevel = 1;
+
+function loadBrowserData() {
+  try { bookmarks = JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]'); } catch { bookmarks = []; }
+  try { browseHistory = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch { browseHistory = []; }
+}
+
+function recordVisit(url, title) {
+  if (incognito) return;
+  browseHistory = browseHistory.filter((x) => x.url !== url);
+  browseHistory.unshift({ url, title, ts: Date.now() });
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(browseHistory.slice(0, 60)));
+}
+
+function renderBrowserExtras() {
+  const tab = activeTab();
+  const current = tab.view === 'browse' && tab.url;
+  const star = document.getElementById('bmBtn');
+  star.textContent = current && bookmarks.some((b) => b.url === current) ? '★' : '☆';
+  document.getElementById('incogBtn').classList.toggle('on', incognito);
+  const grid = document.getElementById('introBookmarksGrid');
+  const wrap = document.getElementById('introBookmarks');
+  wrap.hidden = !bookmarks.length;
+  grid.innerHTML = bookmarks.map((b) =>
+    `<button data-bookmark-url="${escapeAttr(b.url)}" title="${escapeAttr(b.url)}">${escapeHtml(b.title || prettyHost(b.url))}</button>`
+  ).join('');
+  document.getElementById('zoomReset').textContent = Math.round(zoomLevel * 100) + '%';
+}
+
+function toggleBookmark() {
+  const tab = activeTab();
+  if (tab.view !== 'browse' || !tab.url) return;
+  const exists = bookmarks.some((b) => b.url === tab.url);
+  bookmarks = exists ? bookmarks.filter((b) => b.url !== tab.url)
+    : [{ url: tab.url, title: prettyHost(tab.url) }, ...bookmarks];
+  localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarks.slice(0, 50)));
+  renderBrowserExtras();
+}
+
+function showBrowserHistory() {
+  showPanel('Browsing history', browseHistory.length
+    ? '<ul>' + browseHistory.map((h, i) => `
+        <li><strong>${escapeHtml(h.title || prettyHost(h.url))}</strong>
+          <button class="inline-link" data-history-url="${escapeAttr(h.url)}">Open</button>
+          <button class="inline-link" data-history-remove="${i}">✕</button>
+        </li>`).join('') + '</ul>' +
+      '<div class="setting-actions"><button class="pill-btn" id="clearHistory">Clear history</button></div>'
+    : '<p>No history yet. Incognito mode stops history from being saved.</p>');
+  document.getElementById('clearHistory')?.addEventListener('click', () => {
+    if (confirm('Clear all browsing history?')) {
+      browseHistory = [];
+      localStorage.removeItem(HISTORY_KEY);
+      showBrowserHistory();
+    }
+  });
+}
+
+function applyZoom() {
+  frame.style.zoom = String(zoomLevel);
+  renderBrowserExtras();
+}
+
+document.getElementById('bmBtn').addEventListener('click', toggleBookmark);
+document.getElementById('histBtn').addEventListener('click', showBrowserHistory);
+document.getElementById('incogBtn').addEventListener('click', () => {
+  incognito = !incognito;
+  localStorage.setItem(INCOG_KEY, incognito ? '1' : '0');
+  renderBrowserExtras();
+});
+document.getElementById('zoomOut').addEventListener('click', () => {
+  zoomLevel = Math.max(0.5, Number((zoomLevel - 0.1).toFixed(1))); applyZoom();
+});
+document.getElementById('zoomIn').addEventListener('click', () => {
+  zoomLevel = Math.min(2, Number((zoomLevel + 0.1).toFixed(1))); applyZoom();
+});
+document.getElementById('zoomReset').addEventListener('click', () => { zoomLevel = 1; applyZoom(); });
+document.getElementById('fullscreenBtn').addEventListener('click', () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else views.browse.requestFullscreen?.().catch(() => {});
+});
+document.getElementById('copyUrlBtn').addEventListener('click', async () => {
+  const tab = activeTab();
+  const value = tab.view === 'browse' && tab.url ? tab.url : location.href;
+  try { await navigator.clipboard.writeText(value); document.getElementById('copyUrlBtn').textContent = '✓'; }
+  catch { /* clipboard blocked */ }
+  setTimeout(() => { document.getElementById('copyUrlBtn').textContent = '⧉'; }, 1200);
+});
+
+document.getElementById('introBookmarksGrid').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-bookmark-url]');
+  if (btn) loadUrl(btn.dataset.bookmarkUrl);
+});
+document.addEventListener('click', (e) => {
+  const open = e.target.closest('[data-history-url]');
+  if (open) { closeModal('infoModal'); loadUrl(open.dataset.historyUrl); }
+  const remove = e.target.closest('[data-history-remove]');
+  if (remove) {
+    browseHistory.splice(Number(remove.dataset.historyRemove), 1);
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(browseHistory));
+    showBrowserHistory();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (!bootScreen.hidden) return;
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'l') {
+    e.preventDefault(); setView('browse'); document.getElementById('osAddress').focus();
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') { e.preventDefault(); toggleBookmark(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'r') { e.preventDefault(); document.getElementById('osReload').click(); }
+  if (e.altKey && e.key === 'ArrowLeft' && !typing) document.getElementById('osBack').click();
+  if (e.altKey && e.key === 'ArrowRight' && !typing) document.getElementById('osForward').click();
+});
 
 function updateHistoryButtons() {
   document.getElementById('osBack').disabled = historyIndex <= 0;
@@ -2421,311 +2632,6 @@ function enterChat() {
   if (!chatTimer) chatTimer = setInterval(pollChat, 4000);
 }
 
-/* ---------------- Music ---------------- */
-
-const ITUNES = 'https://itunes.apple.com/';
-let musicMode = 'home';
-let musicFilter = 'all';
-let musicQuery = '';
-let musicQueue = [];
-let musicIndex = 0;
-let popularArtists = null;
-let musicLoading = false;
-let heroAlbum = null;
-
-async function itunes(path) {
-  const res = await fetch(ITUNES + path);
-  if (!res.ok) throw new Error('iTunes unavailable (' + res.status + ')');
-  const data = await res.json();
-  return data.results || [];
-}
-
-function youtubeSearch(title, artist) {
-  return 'https://www.youtube.com/results?search_query=' + encodeURIComponent((title || '') + ' ' + (artist || '') + ' official audio');
-}
-
-function musicArt(item, fallback = '🎵') {
-  const art = item.artworkUrl100 || item.artworkUrl60 || '';
-  return art
-    ? `<img src="${escapeAttr(art.replace('100x100bb', '300x300bb').replace('60x60bb', '300x300bb'))}" alt="" loading="lazy" onerror="this.style.opacity='0'" />`
-    : `<div class="music-art-fallback">${fallback}</div>`;
-}
-
-function musicCardHtml(item, kind) {
-  const id = kind === 'artist' ? item.artistId : item.collectionId;
-  const title = kind === 'artist' ? item.artistName : item.collectionName;
-  const sub = kind === 'artist'
-    ? (item.primaryGenreName || 'Artist')
-    : `${item.artistName || ''} · ${(item.releaseDate || '').slice(0, 4)}`;
-  return `<div class="music-card" data-music-kind="${kind}" data-music-id="${escapeAttr(id)}" data-music-name="${escapeAttr(title)}">
-    ${musicArt(item, kind === 'artist' ? '👤' : '💿')}
-    <div class="info"><h3>${escapeHtml(title || 'Untitled')}</h3><span>${escapeHtml(sub)}</span></div>
-  </div>`;
-}
-
-function setMusicCrumb(text) {
-  const bar = document.getElementById('musicBreadcrumb');
-  bar.hidden = !text;
-  document.getElementById('musicCrumb').textContent = text || '';
-}
-
-async function renderMusicHome() {
-  const content = document.getElementById('musicContent');
-  setMusicCrumb('');
-  content.innerHTML = '<div class="music-status">Loading popular artists…</div>';
-  try {
-    if (!popularArtists) {
-      const names = ['The Weeknd', 'Taylor Swift', 'Drake', 'Billie Eilish', 'Arctic Monkeys',
-        'Adele', 'Kendrick Lamar', 'Eminem', 'Dua Lipa', 'Imagine Dragons', 'Bruno Mars', 'Bad Bunny'];
-      let firstAlbum = null;
-      popularArtists = await Promise.all(names.map(async (name, index) => {
-        try {
-          const albums = await itunes('search?term=' + encodeURIComponent(name) + '&entity=album&limit=1');
-          const a = albums.find((x) => x.artistId) || albums[0] || {};
-          if (index === 0) firstAlbum = a;
-          return { artistId: a.artistId, artistName: name, artworkUrl100: a.artworkUrl100, primaryGenreName: a.primaryGenreName };
-        } catch { return { artistId: null, artistName: name, artworkUrl100: '', primaryGenreName: 'Artist' }; }
-      }));
-      if (firstAlbum) {
-        heroAlbum = firstAlbum;
-        document.getElementById('heroTitle').textContent = firstAlbum.collectionName || 'Featured album';
-        document.getElementById('heroArtist').textContent = firstAlbum.artistName || '';
-        document.getElementById('heroArt').src = (firstAlbum.artworkUrl100 || '').replace('100x100bb', '400x400bb');
-      }
-    }
-    content.innerHTML = '<div class="music-status" style="text-align:left;font-size:11px">POPULAR ARTISTS · tap an artist to see every album</div>' +
-      popularArtists.map((a) => musicCardHtml(a, 'artist')).join('');
-  } catch (err) {
-    content.innerHTML = `<div class="music-status">Couldn't load artists: ${escapeHtml(err.message)}</div>`;
-  }
-}
-
-async function runMusicSearch() {
-  if (!musicQuery.trim()) { renderMusicHome(); return; }
-  const content = document.getElementById('musicContent');
-  setMusicCrumb(`Results for “${musicQuery}”`);
-  content.innerHTML = '<div class="music-status">Searching the catalog…</div>';
-  try {
-    const entity = musicFilter === 'all' ? 'musicArtist' : musicFilter;
-    const results = await itunes('search?term=' + encodeURIComponent(musicQuery) + '&entity=' + entity + '&limit=40');
-    if (!results.length) { content.innerHTML = '<div class="music-status">No results found. Try another search.</div>'; return; }
-    content.innerHTML = results.map((r) => {
-      if (r.wrapperType === 'artist' || entity === 'musicArtist') return musicCardHtml(r, 'artist');
-      if (r.wrapperType === 'collection' || entity === 'album') return musicCardHtml(r, 'album');
-      return `<div class="track-row" data-track-preview="${escapeAttr(r.previewUrl || '')}" data-track-name="${escapeAttr(r.trackName)}" data-track-artist="${escapeAttr(r.artistName)}" data-track-art="${escapeAttr(r.artworkUrl100 || '')}">
-        <span class="play-dot">▶</span><strong>${escapeHtml(r.trackName)}</strong>
-        <a class="track-full" href="${escapeAttr(r.trackViewUrl || youtubeSearch(r.trackName, r.artistName))}" target="_blank" rel="noopener">Full ↗</a>
-        <small>${escapeHtml(r.artistName)}</small>
-      </div>`;
-    }).join('');
-  } catch (err) {
-    content.innerHTML = `<div class="music-status">Search failed: ${escapeHtml(err.message)}</div>`;
-  }
-}
-
-async function openMusicArtist(id, name) {
-  if (!id) { musicQuery = name; musicFilter = 'album'; runMusicSearch(); return; }
-  const content = document.getElementById('musicContent');
-  setMusicCrumb(name + ' · albums');
-  musicMode = 'artist';
-  content.innerHTML = '<div class="music-status">Loading albums…</div>';
-  try {
-    const result = await itunes('lookup?id=' + encodeURIComponent(id) + '&entity=album&limit=50');
-    const albums = result.filter((x) => x.wrapperType === 'collection');
-    content.innerHTML = albums.length
-      ? '<div class="music-status" style="text-align:left;font-size:11px">ALBUMS · ' + albums.length + '</div>' + albums.map((a) => musicCardHtml(a, 'album')).join('')
-      : '<div class="music-status">No albums found for this artist.</div>';
-  } catch (err) {
-    content.innerHTML = `<div class="music-status">Couldn't load albums: ${escapeHtml(err.message)}</div>`;
-  }
-}
-
-async function openMusicAlbum(id, name) {
-  const content = document.getElementById('musicContent');
-  setMusicCrumb(name + ' · songs');
-  musicMode = 'album';
-  content.innerHTML = '<div class="music-status">Loading songs…</div>';
-  try {
-    const result = await itunes('lookup?id=' + encodeURIComponent(id) + '&entity=song&limit=50');
-    const tracks = result.filter((x) => x.wrapperType === 'track' && x.previewUrl);
-    musicQueue = tracks;
-    content.innerHTML = tracks.length
-      ? tracks.map((t, i) => `<div class="track-row" data-track-index="${i}">
-          <span class="num">${i + 1}</span><span class="play-dot">▶</span>
-          <strong>${escapeHtml(t.trackName)}</strong>
-          <button class="track-save" data-save-index="${i}" title="Save to library">☆</button>
-          <a class="track-full" href="${escapeAttr(t.trackViewUrl || youtubeSearch(t.trackName, t.artistName))}" target="_blank" rel="noopener">Full ↗</a>
-          <small>${escapeHtml(t.artistName || '')}</small>
-        </div>`).join('')
-      : '<div class="music-status">No playable previews for this album.</div>';
-  } catch (err) {
-    content.innerHTML = `<div class="music-status">Couldn't load songs: ${escapeHtml(err.message)}</div>`;
-  }
-}
-
-const audioPlayer = document.getElementById('audioPlayer');
-
-function updatePlayerUi() {
-  const t = musicQueue[musicIndex];
-  if (!t) return;
-  document.getElementById('playerArt').src = (t.artworkUrl100 || '').replace('100x100bb', '200x200bb');
-  document.getElementById('playerTitle').textContent = t.trackName || '';
-  document.getElementById('playerArtist').textContent = t.artistName || '';
-  document.getElementById('playerPlay').textContent = audioPlayer.paused ? '▶' : '❚❚';
-  const saved = getSavedTracks().some((s) => s.trackName === t.trackName && s.artistName === t.artistName);
-  document.getElementById('playerSave').textContent = saved ? '★' : '☆';
-  document.getElementById('musicPlayer').hidden = false;
-}
-
-function playMusicTrack(index) {
-  const t = musicQueue[index];
-  if (!t || !t.previewUrl) return;
-  musicIndex = index;
-  audioPlayer.src = t.previewUrl;
-  audioPlayer.play().catch(() => {});
-  updatePlayerUi();
-}
-
-document.getElementById('musicContent').addEventListener('click', (e) => {
-  const trackPreview = e.target.closest('[data-track-preview]');
-  if (trackPreview && trackPreview.dataset.trackPreview) {
-    musicQueue = [{
-      trackName: trackPreview.dataset.trackName,
-      artistName: trackPreview.dataset.trackArtist,
-      artworkUrl100: trackPreview.dataset.trackArt,
-      previewUrl: trackPreview.dataset.trackPreview,
-    }];
-    playMusicTrack(0);
-    return;
-  }
-  const track = e.target.closest('[data-track-index]');
-  if (track) { playMusicTrack(Number(track.dataset.trackIndex)); return; }
-  const card = e.target.closest('.music-card');
-  if (!card) return;
-  if (card.dataset.musicKind === 'artist') openMusicArtist(card.dataset.musicId, card.dataset.musicName);
-  else openMusicAlbum(card.dataset.musicId, card.dataset.musicName);
-});
-
-document.getElementById('musicSearchForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  musicQuery = document.getElementById('musicSearchInput').value.trim();
-  musicMode = 'search';
-  runMusicSearch();
-});
-document.getElementById('musicFilters').addEventListener('click', (e) => {
-  const chip = e.target.closest('[data-music-filter]');
-  if (!chip) return;
-  musicFilter = chip.dataset.musicFilter;
-  document.querySelectorAll('#musicFilters .filter-chip').forEach((el) => el.classList.toggle('active', el === chip));
-  if (musicQuery) runMusicSearch(); else renderMusicHome();
-});
-document.getElementById('musicBack').addEventListener('click', () => {
-  if (musicMode === 'album') {
-    const artist = document.getElementById('musicCrumb').textContent.split(' · ')[0];
-    openMusicArtist(null, artist);
-  } else {
-    musicMode = 'search';
-    runMusicSearch();
-  }
-});
-document.getElementById('playerPlay').addEventListener('click', () => {
-  if (!audioPlayer.src) return;
-  if (audioPlayer.paused) audioPlayer.play().catch(() => {}); else audioPlayer.pause();
-  updatePlayerUi();
-});
-document.getElementById('playerNext').addEventListener('click', () => playMusicTrack((musicIndex + 1) % musicQueue.length));
-document.getElementById('playerPrev').addEventListener('click', () => playMusicTrack((musicIndex - 1 + musicQueue.length) % musicQueue.length));
-document.getElementById('playerClose').addEventListener('click', () => {
-  audioPlayer.pause(); audioPlayer.src = '';
-  document.getElementById('musicPlayer').hidden = true;
-});
-document.getElementById('playerSeek').addEventListener('input', (e) => {
-  if (audioPlayer.duration) audioPlayer.currentTime = Number(e.target.value);
-});
-audioPlayer.addEventListener('timeupdate', () => {
-  document.getElementById('playerSeek').value = audioPlayer.currentTime || 0;
-  document.getElementById('playerTime').textContent = '0:' + String(Math.floor(audioPlayer.currentTime || 0)).padStart(2, '0');
-});
-audioPlayer.addEventListener('play', updatePlayerUi);
-audioPlayer.addEventListener('pause', updatePlayerUi);
-audioPlayer.addEventListener('ended', () => {
-  if (musicQueue.length > 1) playMusicTrack((musicIndex + 1) % musicQueue.length);
-});
-
-const SAVED_TRACKS_KEY = 'bloxos.savedTracks';
-
-function getSavedTracks() {
-  try { return JSON.parse(localStorage.getItem(SAVED_TRACKS_KEY) || '[]'); }
-  catch { return []; }
-}
-function saveTrack(track) {
-  const list = getSavedTracks();
-  if (!list.some((t) => t.trackName === track.trackName && t.artistName === track.artistName)) {
-    list.unshift({ trackName: track.trackName, artistName: track.artistName,
-      artworkUrl100: track.artworkUrl100, previewUrl: track.previewUrl, trackViewUrl: track.trackViewUrl });
-    localStorage.setItem(SAVED_TRACKS_KEY, JSON.stringify(list.slice(0, 100)));
-  }
-}
-function renderMusicLibrary() {
-  const list = getSavedTracks();
-  musicMode = 'library';
-  setMusicCrumb('Your library');
-  document.getElementById('musicContent').innerHTML = list.length
-    ? list.map((t, i) => `<div class="track-row" data-library-index="${i}">
-        <span class="play-dot">▶</span><strong>${escapeHtml(t.trackName)}</strong>
-        <a class="track-full" href="${escapeAttr(t.trackViewUrl || youtubeSearch(t.trackName, t.artistName))}" target="_blank" rel="noopener">Full ↗</a>
-        <small>${escapeHtml(t.artistName || '')}</small>
-      </div>`).join('')
-    : '<div class="music-status">No saved songs yet. Tap ☆ on a track to add it to your library.</div>';
-}
-
-document.getElementById('musicContent').addEventListener('click', (e) => {
-  const save = e.target.closest('[data-save-index]');
-  if (save) {
-    e.stopPropagation();
-    const track = musicQueue[Number(save.dataset.saveIndex)];
-    if (track) { saveTrack(track); save.textContent = '★'; }
-    return;
-  }
-  const lib = e.target.closest('[data-library-index]');
-  if (lib) {
-    musicQueue = getSavedTracks();
-    playMusicTrack(Number(lib.dataset.libraryIndex));
-  }
-});
-
-document.querySelectorAll('[data-music-nav]').forEach((btn) => btn.addEventListener('click', () => {
-  document.querySelectorAll('[data-music-nav]').forEach((el) => el.classList.toggle('active', el === btn));
-  const mode = btn.dataset.musicNav;
-  if (mode === 'listen') renderMusicHome();
-  else if (mode === 'browse') document.getElementById('musicSearchInput').focus();
-  else renderMusicLibrary();
-}));
-
-document.getElementById('heroPlay').addEventListener('click', async () => {
-  if (!heroAlbum) return;
-  await openMusicAlbum(heroAlbum.collectionId, heroAlbum.collectionName);
-  if (musicQueue.length) playMusicTrack(0);
-});
-document.getElementById('heroFull').addEventListener('click', () => {
-  if (heroAlbum) window.open(heroAlbum.trackViewUrl || youtubeSearch(heroAlbum.collectionName, heroAlbum.artistName), '_blank', 'noopener');
-});
-document.getElementById('playerFull').addEventListener('click', () => {
-  const t = musicQueue[musicIndex];
-  if (t) window.open(t.trackViewUrl || youtubeSearch(t.trackName, t.artistName), '_blank', 'noopener');
-});
-document.getElementById('playerSave').addEventListener('click', () => {
-  const t = musicQueue[musicIndex];
-  if (t) { saveTrack(t); document.getElementById('playerSave').textContent = '★'; }
-});
-
-function enterMusic() {
-  if (!popularArtists && !musicLoading) {
-    musicLoading = true;
-    renderMusicHome().finally(() => { musicLoading = false; });
-  }
-}
-
 /* ---------------- Settings ---------------- */
 
 const SETTINGS_KEY = 'bloxos.settings';
@@ -2733,6 +2639,8 @@ const DEFAULT_SETTINGS = {
   theme: 'blue', wallpaper: '', compact: false,
   cloakTitle: '', cloakIcon: '', panicKey: '`',
   sounds: true, searchEngine: 'duckduckgo', inAppProxy: true,
+  defaultView: 'home', bootEnabled: true, introEnabled: true,
+  uiScale: 100, volume: 50, reduceMotion: false, highContrast: false, customCss: '',
 };
 const DEFAULT_FAVICON = (document.querySelector('link[rel="icon"]') || {}).href || '';
 let panicVisible = false;
@@ -2753,6 +2661,16 @@ function applySettings() {
   const root = document.documentElement;
   root.style.setProperty('--wallpaper', s.wallpaper ? `url("${String(s.wallpaper).replace(/"/g, '')}")` : 'none');
   document.body.classList.toggle('compact', !!s.compact);
+  document.body.classList.toggle('reduce-motion', !!s.reduceMotion);
+  document.body.classList.toggle('high-contrast', !!s.highContrast);
+  document.body.style.zoom = (Number(s.uiScale) || 100) / 100;
+  let cssTag = document.getElementById('bloxCustomCss');
+  if (!cssTag) {
+    cssTag = document.createElement('style');
+    cssTag.id = 'bloxCustomCss';
+    document.head.appendChild(cssTag);
+  }
+  cssTag.textContent = String(s.customCss || '').slice(0, 5000);
   document.title = s.cloakTitle || 'Blox OS — Browse. Play. Repeat.';
   let favicon = document.querySelector('link[rel="icon"]');
   if (!favicon) { favicon = document.createElement('link'); favicon.rel = 'icon'; document.head.appendChild(favicon); }
@@ -2770,6 +2688,15 @@ function renderSettings() {
   document.getElementById('settingSearchEngine').value = s.searchEngine || 'duckduckgo';
   document.getElementById('settingSounds').checked = s.sounds !== false;
   document.getElementById('settingInAppProxy').checked = !!s.inAppProxy;
+  document.getElementById('settingDefaultView').value = s.defaultView || 'home';
+  document.getElementById('settingBoot').checked = s.bootEnabled !== false;
+  document.getElementById('settingWelcome').checked = s.introEnabled !== false;
+  document.getElementById('settingUiScale').value = s.uiScale || 100;
+  document.getElementById('scaleValue').textContent = (s.uiScale || 100) + '%';
+  document.getElementById('settingVolume').value = s.volume == null ? 50 : s.volume;
+  document.getElementById('settingReduceMotion').checked = !!s.reduceMotion;
+  document.getElementById('settingHighContrast').checked = !!s.highContrast;
+  document.getElementById('settingCustomCss').value = s.customCss || '';
   document.getElementById('settingPublicUrl').value = localStorage.getItem('bloxos.publicUrl') || '';
   document.getElementById('settingsLinksBox').textContent = buildLinksText();
   document.getElementById('statCustom').textContent = getCustomGames().length + ' games stored on this device';
@@ -2817,6 +2744,45 @@ document.querySelectorAll('[data-cloak]').forEach((btn) => btn.addEventListener(
 document.getElementById('settingSearchEngine').addEventListener('change', (e) => saveSettings({ searchEngine: e.target.value }));
 document.getElementById('settingSounds').addEventListener('change', (e) => saveSettings({ sounds: e.target.checked }));
 document.getElementById('settingInAppProxy').addEventListener('change', (e) => saveSettings({ inAppProxy: e.target.checked }));
+
+document.getElementById('settingDefaultView').addEventListener('change', (e) => saveSettings({ defaultView: e.target.value }));
+document.getElementById('settingBoot').addEventListener('change', (e) => saveSettings({ bootEnabled: e.target.checked }));
+document.getElementById('settingWelcome').addEventListener('change', (e) => saveSettings({ introEnabled: e.target.checked }));
+document.getElementById('replayIntro').addEventListener('click', () => {
+  localStorage.removeItem('bloxos.introSeen');
+  openModal('introModal');
+});
+document.getElementById('settingUiScale').addEventListener('input', (e) => {
+  saveSettings({ uiScale: Number(e.target.value) });
+  document.getElementById('scaleValue').textContent = e.target.value + '%';
+});
+document.getElementById('settingVolume').addEventListener('input', (e) => saveSettings({ volume: Number(e.target.value) }));
+document.getElementById('settingReduceMotion').addEventListener('change', (e) => saveSettings({ reduceMotion: e.target.checked }));
+document.getElementById('settingHighContrast').addEventListener('change', (e) => saveSettings({ highContrast: e.target.checked }));
+document.getElementById('settingCustomCss').addEventListener('change', (e) => saveSettings({ customCss: e.target.value }));
+document.getElementById('settingImportFile').addEventListener('change', async (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (data.settings) {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...DEFAULT_SETTINGS, ...data.settings }));
+      applySettings(); renderSettings();
+    }
+    if (Array.isArray(data.customGames)) saveCustomGames(data.customGames);
+    if (Array.isArray(data.savedGames)) saveSaved(data.savedGames);
+    if (Array.isArray(data.aiChats)) { aiChats = data.aiChats; aiActiveId = aiChats[0] && aiChats[0].id; saveAiChats(); }
+    if (Array.isArray(data.localReviews)) localStorage.setItem(REVIEW_LOCAL_KEY, JSON.stringify(data.localReviews));
+    alert('Blox OS data imported successfully.');
+  } catch { alert('Could not read that backup file.'); }
+  e.target.value = '';
+});
+document.getElementById('resetAllSettings').addEventListener('click', () => {
+  if (confirm('Reset every setting to default? Your games and chats are kept.')) {
+    localStorage.removeItem(SETTINGS_KEY);
+    applySettings(); renderSettings();
+  }
+});
 
 document.getElementById('clearCustomGames').addEventListener('click', () => {
   if (confirm('Remove all custom games?')) { saveCustomGames([]); renderFilters(); renderGames(); renderSettings(); }
@@ -3369,7 +3335,7 @@ function playClick() {
     osc.type = 'sine';
     osc.frequency.setValueAtTime(720, audioCtx.currentTime);
     osc.frequency.exponentialRampToValueAtTime(360, audioCtx.currentTime + 0.045);
-    gain.gain.setValueAtTime(0.045, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.09 * (Number(loadSettings().volume) / 100 || 0.5), audioCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.07);
     osc.connect(gain);
     gain.connect(audioCtx.destination);
@@ -3400,13 +3366,15 @@ document.addEventListener('keydown', (e) => {
 /* ---------------- Init ---------------- */
 
 applySettings();
+loadBrowserData();
+renderBrowserExtras();
 renderTabs();
 updateAddress();
 updateHistoryButtons();
 hideLoader();
 detectStaticMode();
-setView((location.hash || '#home').slice(1), { push: false });
-if (localStorage.getItem('bloxos.introSeen') !== '1' && bootScreen.hidden) {
+setView(location.hash ? location.hash.slice(1) : (loadSettings().defaultView || 'home'), { push: false });
+if (localStorage.getItem('bloxos.introSeen') !== '1' && bootScreen.hidden && loadSettings().introEnabled !== false) {
   setTimeout(() => openModal('introModal'), 700);
 }
 loadAiState();
