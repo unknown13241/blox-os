@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- BLOXOS-BUILD-V29-CHRISTMAS-BOOT -->
+<!-- BLOXOS-BUILD-V30-FULL-REVAMP -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blox OS — Christmas Edition</title>
@@ -751,6 +751,84 @@ body.panic-hidden .os { visibility: hidden; }
 .boot-screen.boot-exit { animation: bootExit .45s ease-in forwards; }
 @keyframes bootExit { to { opacity: 0; transform: scale(1.06); } }
 
+/* ---------- Revamp: dashboard & holiday hub ---------- */
+.dash-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 10px 18px; border-bottom: 1px solid var(--border-soft);
+  background: linear-gradient(90deg, var(--bar-2), transparent);
+}
+.dash-strip > div:first-child { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+.dash-strip strong { color: var(--text); font-size: 13px; }
+.dash-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px rgba(74,222,128,.6); }
+.dash-stats { display: flex; gap: 18px; font-size: 11px; color: var(--muted); }
+.dash-stats strong { color: var(--accent-2); }
+
+.countdown-card {
+  width: min(440px, 94%); margin: 14px auto 4px; padding: 12px 18px;
+  border: 1px solid var(--border); border-radius: 14px; background: var(--surface);
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+}
+.countdown-title { text-align: center; font-size: 11px; letter-spacing: .12em; color: var(--accent-2); margin-bottom: 9px; }
+.countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.countdown-grid div { text-align: center; }
+.countdown-grid strong { display: block; font-family: Agbalumo, cursive; font-size: 24px; color: var(--text); }
+.countdown-grid span { font-size: 9px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+
+.quick-tools {
+  width: min(620px, 96%); margin: 20px auto 0; display: grid;
+  grid-template-columns: repeat(3, 1fr); gap: 9px;
+}
+.quick-tools button {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 12px 8px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); cursor: pointer; transition: .18s;
+}
+.quick-tools button:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--surface-2); }
+.quick-tools span { font-size: 22px; }
+.quick-tools strong { font-size: 11.5px; }
+.quick-tools small { font-size: 9.5px; color: var(--muted); }
+
+.holiday-shell { height: 100%; overflow-y: auto; padding: 34px 36px 70px; }
+.holiday-hero {
+  border: 1px solid var(--border); border-radius: 16px; padding: 26px;
+  background: linear-gradient(120deg, var(--surface), var(--bar-2)); margin-bottom: 24px;
+}
+.holiday-hero .page-title { font-family: Agbalumo, cursive; font-size: 36px; font-weight: 400; margin: 0 0 6px; color: var(--text); }
+.holiday-hero p { font-size: 12.5px; color: var(--muted); max-width: 62ch; margin: 0 !important; }
+.holiday-hero-actions { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+.advent-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; color: var(--text); }
+.advent-head span { font-size: 11px; color: var(--muted); }
+.advent-grid { display: grid; grid-template-columns: repeat(6, minmax(90px, 1fr)); gap: 10px; }
+.advent-door {
+  aspect-ratio: 1; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--surface); color: var(--text); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font-family: Agbalumo, cursive; font-size: 28px; transition: .18s;
+}
+.advent-door:hover { transform: translateY(-3px); border-color: #ffd166; }
+.advent-door.opened { background: var(--accent-soft); border-color: var(--accent); }
+.advent-door small { font-family: Inter, sans-serif; font-size: 9px; color: var(--muted); text-align: center; padding: 0 4px; }
+.holiday-tip { margin-top: 16px; font-size: 12px; color: var(--muted); }
+
+.movie-card.saved::after {
+  content: '♥'; position: absolute; top: 8px; right: 8px; z-index: 2;
+  background: #e63946; color: #fff; border-radius: 999px; padding: 2px 7px; font-size: 10px;
+}
+.movie-card { position: relative; }
+
+/* Festive polish across the OS */
+html[data-theme="christmas"] .os-top::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: repeating-linear-gradient(45deg, #e63946 0 12px, #fff 12px 24px);
+}
+html[data-theme="christmas"] .start-search { border-color: #c9a24d; box-shadow: 0 0 22px rgba(255,209,102,.12); }
+html[data-theme="christmas"] .feature-card { border-color: rgba(255,209,102,.32); }
+html[data-theme="christmas"] .feature-avatar { border-color: #c9a24d; }
+html[data-theme="christmas"] .cloud-card:hover { box-shadow: 0 12px 30px rgba(230,57,70,.18); }
+html[data-theme="christmas"] .side-btn.holiday { animation: giftPulse 2.2s ease-in-out infinite; }
+@keyframes giftPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+html[data-theme="christmas"] .countdown-card { border-color: #c9a24d; background: linear-gradient(120deg, #102a1a, #0d2416); }
+
 /* ---------- Responsive ---------- */
 /* ---------- Cloud catalog ---------- */
 .cloud-page { height: 100%; overflow-y: auto; padding: 34px 26px 60px; }
@@ -873,6 +951,10 @@ body.panic-hidden .os { visibility: hidden; }
   .modal-actions .pill-btn { padding: 7px 10px; font-size: 11px; }
   .ai-side { display: none; }
   .ai-suggestions { grid-template-columns: 1fr; }
+  .dash-stats { display: none; }
+  .quick-tools { grid-template-columns: repeat(2, 1fr); }
+  .advent-grid { grid-template-columns: repeat(4, 1fr); }
+  .countdown-grid strong { font-size: 19px; }
 }
 
 </style>
@@ -992,7 +1074,7 @@ body.panic-hidden .os { visibility: hidden; }
         <button class="side-btn" id="osReviews" data-tip="Reviews" aria-label="Reviews">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 18.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg>
         </button>
-        <button class="side-btn holiday" id="osGift" data-tip="Holiday cheer" aria-label="Holiday cheer">
+        <button class="side-btn holiday" id="osGift" data-view="holiday" data-tip="Holiday Hub" aria-label="Holiday Hub">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2.5 0-4-1.4-4-3 0-1.2 1-2 2-2 1.2 0 2 1 2 2M12 8c2.5 0 4-1.4 4-3 0-1.2-1-2-2-2-1.2 0-2 1-2 2"/></svg>
         </button>
         <div class="side-spacer"></div>
@@ -1009,11 +1091,28 @@ body.panic-hidden .os { visibility: hidden; }
 
         <!-- ===== START PAGE ===== -->
         <section id="view-home" class="view active">
+          <div class="dash-strip">
+            <div><span class="dash-dot"></span><strong id="dashGreeting">Welcome back</strong><span id="dashDate"></span></div>
+            <div class="dash-stats">
+              <span><strong>1,172</strong> games</span>
+              <span><strong>485</strong> cloud titles</span>
+              <span><strong id="dashOnline">—</strong> online</span>
+            </div>
+          </div>
           <div class="start-page">
             <div class="holiday-banner">
               <span class="holiday-emoji">🎄</span>
               <div><strong>Merry Christmas from Blox OS</strong><small>Wishing you a safe and happy holiday season.</small></div>
               <span class="holiday-emoji">❄️</span>
+            </div>
+            <div class="countdown-card">
+              <div class="countdown-title">🎄 Christmas countdown</div>
+              <div class="countdown-grid">
+                <div><strong id="cdDays">--</strong><span>days</span></div>
+                <div><strong id="cdHours">--</strong><span>hours</span></div>
+                <div><strong id="cdMins">--</strong><span>minutes</span></div>
+                <div><strong id="cdSecs">--</strong><span>seconds</span></div>
+              </div>
             </div>
             <h1 class="start-logo">Blox.</h1>
             <form class="start-search" id="startSearchForm">
@@ -1030,6 +1129,14 @@ body.panic-hidden .os { visibility: hidden; }
               <button class="shortcut" data-shortcut="library" title="Your library" aria-label="Your library">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
               </button>
+            </div>
+            <div class="quick-tools">
+              <button data-view="browse"><span>🌐</span><strong>Browser</strong><small>Proxy the web</small></button>
+              <button data-view="games"><span>🎮</span><strong>Games</strong><small>1,172 titles</small></button>
+              <button data-view="cloud"><span>☁️</span><strong>Cloud</strong><small>485 titles</small></button>
+              <button data-view="movies"><span>🎬</span><strong>Movies</strong><small>Watch &amp; save</small></button>
+              <button data-view="ai"><span>✨</span><strong>Blox AI</strong><small>Ask anything</small></button>
+              <button data-view="holiday"><span>🎁</span><strong>Holiday Hub</strong><small>Advent &amp; cheer</small></button>
             </div>
           </div>
           <div class="rail-label">Featured in Blox OS</div>
@@ -1094,10 +1201,29 @@ body.panic-hidden .os { visibility: hidden; }
                 <button class="filter-chip" data-movies-filter="top">Top Rated</button>
                 <button class="filter-chip" data-movies-filter="upcoming">Upcoming</button>
                 <button class="filter-chip" data-movies-filter="christmas">🎄 Christmas</button>
+                <button class="filter-chip" data-movies-filter="watchlist">♡ Watchlist</button>
               </div>
             </div>
             <div class="movies-grid" id="moviesGrid"></div>
             <div class="load-more-wrap" id="moviesMoreWrap" hidden><button class="pill-btn" id="moviesMoreBtn">Load more titles ↓</button></div>
+          </div>
+        </section>
+
+        <!-- ===== HOLIDAY HUB ===== -->
+        <section id="view-holiday" class="view">
+          <div class="holiday-shell">
+            <div class="holiday-hero">
+              <div class="tag">Blox OS Christmas</div>
+              <h2 class="page-title">Holiday Hub.</h2>
+              <p>Open a door each day for a little festive surprise. Your progress stays on this device.</p>
+              <div class="holiday-hero-actions">
+                <button class="pill-btn primary" id="holidaySnowBtn">❄ Snow: On</button>
+                <a class="pill-btn" href="https://discord.gg/NQzVKXG6p" target="_blank" rel="noopener">Join our Discord ↗</a>
+              </div>
+            </div>
+            <div class="advent-head"><strong>Advent calendar</strong><span id="adventProgress">0 / 24 opened</span></div>
+            <div class="advent-grid" id="adventGrid"></div>
+            <div class="holiday-tip" id="holidayTip">Pick a numbered door to reveal your holiday surprise.</div>
           </div>
         </section>
 
@@ -1132,6 +1258,14 @@ body.panic-hidden .os { visibility: hidden; }
                 <div class="setting-row">
                   <div><strong>Snowfall</strong><span>Animated snow across the interface (Christmas theme)</span></div>
                   <label class="switch"><input type="checkbox" id="settingSnow" /><span></span></label>
+                </div>
+                <div class="setting-row">
+                  <div><strong>Snow density</strong><span>How many flakes fall across the interface</span></div>
+                  <select id="settingSnowDensity">
+                    <option value="light">Light</option>
+                    <option value="normal">Normal</option>
+                    <option value="heavy">Heavy</option>
+                  </select>
                 </div>
                 <div class="setting-row">
                   <div><strong>Custom wallpaper</strong><span>Image URL shown behind the workspace</span></div>
@@ -1324,6 +1458,8 @@ body.panic-hidden .os { visibility: hidden; }
                     <button data-suggest="Explain quantum physics simply.">Explain quantum physics simply.</button>
                     <button data-suggest="Give me a healthy dinner recipe.">Give me a healthy dinner recipe.</button>
                     <button data-suggest="Help me debug a JavaScript function.">Help me debug a JavaScript function.</button>
+                    <button data-suggest="Write a short Christmas story.">Write a short Christmas story.</button>
+                    <button data-suggest="Suggest a festive coding side project.">Suggest a festive coding side project.</button>
                   </div>
                 </div>
               </div>
@@ -1691,6 +1827,7 @@ const views = {
   games: document.getElementById('view-games'),
   cloud: document.getElementById('view-cloud'),
   movies: document.getElementById('view-movies'),
+  holiday: document.getElementById('view-holiday'),
   settings: document.getElementById('view-settings'),
   ai: document.getElementById('view-ai'),
   browse: document.getElementById('view-browse'),
@@ -1716,6 +1853,7 @@ function updateAddress() {
     : tab.view === 'games' ? 'blox://games'
     : tab.view === 'cloud' ? 'blox://cloud'
     : tab.view === 'movies' ? 'blox://movies'
+    : tab.view === 'holiday' ? 'blox://holiday'
     : tab.view === 'ai' ? 'blox://ai'
     : tab.view === 'settings' ? 'blox://settings'
     : 'blox://browser';
@@ -1741,7 +1879,7 @@ function setView(name, { push = true } = {}) {
   tab.view = name;
   if (name !== 'browse') tab.url = null;
   tab.title = name === 'games' ? 'Games' : name === 'cloud' ? 'Cloud'
-    : name === 'movies' ? 'Movies' : name === 'ai' ? 'AI' : name === 'settings' ? 'Settings' : name === 'home' ? 'Home'
+    : name === 'movies' ? 'Movies' : name === 'holiday' ? 'Holiday Hub' : name === 'ai' ? 'AI' : name === 'settings' ? 'Settings' : name === 'home' ? 'Home'
     : prettyHost(tab.url || '') || 'Browser';
 
   Object.entries(views).forEach(([key, el]) => el.classList.toggle('active', key === name));
@@ -1751,6 +1889,7 @@ function setView(name, { push = true } = {}) {
   if (name === 'ai') { renderAiHistory(); renderAiThread(); }
   if (name === 'settings') renderSettings();
   if (name === 'movies') enterMovies();
+  if (name === 'holiday') renderAdvent();
   renderTabs();
   updateAddress();
   renderBrowserExtras();
@@ -1789,6 +1928,7 @@ function setActiveTab(id) {
   if (tab.view === 'ai') { renderAiHistory(); renderAiThread(); }
   if (tab.view === 'settings') renderSettings();
   if (tab.view === 'movies') enterMovies();
+  if (tab.view === 'holiday') renderAdvent();
   renderTabs();
   updateAddress();
   renderBrowserExtras();
@@ -2716,6 +2856,22 @@ const TMDB_IMG = 'https://image.tmdb.org/t/p/w500';
 let moviesFilter = 'all';
 let moviesQuery = '';
 let movieCache = [];
+const WATCHLIST_KEY = 'bloxos.movieWatchlist';
+
+function getWatchlist() {
+  try { const v = JSON.parse(localStorage.getItem(WATCHLIST_KEY)); return Array.isArray(v) ? v : []; }
+  catch { return []; }
+}
+function isWatchlisted(id) { return getWatchlist().some((m) => String(m.id) === String(id)); }
+function toggleWatchlist(item) {
+  const list = getWatchlist();
+  const i = list.findIndex((m) => String(m.id) === String(item.id));
+  if (i >= 0) list.splice(i, 1);
+  else list.unshift({ id: item.id, title: item.title || item.name, name: item.name,
+    poster_path: item.poster_path, media_type: item.media_type, vote_average: item.vote_average,
+    release_date: item.release_date, first_air_date: item.first_air_date, overview: item.overview });
+  localStorage.setItem(WATCHLIST_KEY, JSON.stringify(list.slice(0, 100)));
+}
 
 function tmdbKey() {
   try { return (loadSettings().tmdbKey || '').trim() || TMDB_DEMO_KEY; }
@@ -2736,7 +2892,7 @@ function movieCardHtml(item) {
   const title = item.title || item.name || 'Untitled';
   const date = (item.release_date || item.first_air_date || '').slice(0, 4);
   const poster = item.poster_path ? TMDB_IMG + item.poster_path : '';
-  return `<div class="movie-card" data-movie-id="${escapeAttr(item.id)}" data-movie-type="${type}">
+  return `<div class="movie-card ${isWatchlisted(item.id) ? 'saved' : ''}" data-movie-id="${escapeAttr(item.id)}" data-movie-type="${type}">
     ${poster ? `<img src="${escapeAttr(poster)}" alt="" loading="lazy" onerror="this.style.opacity='0'" />`
       : '<div class="music-art-fallback">🎬</div>'}
     <div class="info"><h3>${escapeHtml(title)}</h3><span>${type === 'movie' ? 'Movie' : 'TV'} ${date}</span></div>
@@ -2753,6 +2909,17 @@ async function renderMovies(page = 1, append = false) {
   if (!append) grid.innerHTML = '<div class="movies-status">Loading the catalog…</div>';
   try {
     let list;
+    if (moviesFilter === 'watchlist') {
+      list = getWatchlist();
+      moviesHasMore = false;
+      moviesPage = page;
+      movieCache = list;
+      grid.innerHTML = list.length
+        ? list.map(movieCardHtml).join('')
+        : '<div class="movies-status">Your watchlist is empty. Save a movie with the ♥ button.</div>';
+      document.getElementById('moviesMoreWrap').hidden = true;
+      return;
+    }
     if (moviesQuery) {
       list = await tmdb('/search/multi?query=' + encodeURIComponent(moviesQuery) + '&page=' + page);
       if (moviesFilter === 'movie' || moviesFilter === 'tv') {
@@ -2801,12 +2968,18 @@ function openMovie(id) {
         <p>${escapeHtml(item.overview || 'No description available.')}</p>
         <div class="movie-detail-actions">
           <a class="pill-btn primary" href="${escapeAttr(watchUrl)}" target="_blank" rel="noopener">▶ Watch ↗</a>
+          <button class="pill-btn" id="movieSaveBtn">${isWatchlisted(item.id) ? '♥ Saved' : '♡ Save'}</button>
           <button class="pill-btn" id="movieFsBtn">⛶ Fullscreen</button>
           <button class="pill-btn" data-close="movieModal">Close</button>
         </div>
       </div>
     </div>`;
   document.getElementById('movieModal').hidden = false;
+  document.getElementById('movieSaveBtn').addEventListener('click', (e) => {
+    toggleWatchlist(item);
+    e.target.textContent = isWatchlisted(item.id) ? '♥ Saved' : '♡ Save';
+    if (activeTab().view === 'movies') renderMovies(1);
+  });
   document.getElementById('movieFsBtn').addEventListener('click', () => {
     document.getElementById('movieFsTitle').textContent = title;
     document.getElementById('movieFsFrame').src = watchUrl;
@@ -2841,7 +3014,10 @@ document.getElementById('moviesFilters').addEventListener('click', (e) => {
   if (!chip) return;
   moviesFilter = chip.dataset.moviesFilter;
   document.querySelectorAll('#moviesFilters .filter-chip').forEach((el) => el.classList.toggle('active', el === chip));
-  if (moviesFilter === 'christmas') {
+  if (moviesFilter === 'watchlist') {
+    moviesQuery = '';
+    document.getElementById('moviesSearchInput').value = '';
+  } else if (moviesFilter === 'christmas') {
     moviesQuery = 'christmas';
     document.getElementById('moviesSearchInput').value = 'christmas';
     moviesFilter = 'all';
@@ -2866,7 +3042,7 @@ function enterMovies() {
 
 const SETTINGS_KEY = 'bloxos.settings';
 const DEFAULT_SETTINGS = {
-  theme: 'christmas', wallpaper: '', compact: false, snow: true,
+  theme: 'christmas', wallpaper: '', compact: false, snow: true, snowDensity: 'normal',
   cloakTitle: '', cloakIcon: '', panicKey: '`',
   sounds: true, searchEngine: 'duckduckgo', inAppProxy: true,
   defaultView: 'home', bootEnabled: true, introEnabled: true,
@@ -2912,6 +3088,7 @@ function renderSettings() {
   const s = loadSettings();
   document.querySelectorAll('.swatch').forEach((el) => el.classList.toggle('active', el.dataset.theme === s.theme));
   document.getElementById('settingSnow').checked = s.snow !== false;
+  document.getElementById('settingSnowDensity').value = s.snowDensity || 'normal';
   document.getElementById('settingWallpaper').value = s.wallpaper || '';
   document.getElementById('settingCompact').checked = !!s.compact;
   document.getElementById('settingCloakTitle').value = s.cloakTitle || '';
@@ -2956,6 +3133,12 @@ document.getElementById('themeSwatches').addEventListener('click', (e) => {
   renderSettings();
 });
 document.getElementById('settingSnow').addEventListener('change', (e) => saveSettings({ snow: e.target.checked }));
+document.getElementById('settingSnowDensity').addEventListener('change', (e) => {
+  saveSettings({ snowDensity: e.target.value });
+  const layer = document.getElementById('snowLayer');
+  if (layer) layer.innerHTML = '';
+  createSnow();
+});
 document.getElementById('settingWallpaper').addEventListener('change', (e) => saveSettings({ wallpaper: e.target.value.trim() }));
 document.getElementById('clearWallpaper').addEventListener('click', () => { saveSettings({ wallpaper: '' }); renderSettings(); });
 document.getElementById('settingCompact').addEventListener('change', (e) => saveSettings({ compact: e.target.checked }));
@@ -3330,18 +3513,100 @@ const DISCORD_INVITE = 'https://discord.gg/NQzVKXG6p';
 document.getElementById('osDiscord').addEventListener('click', () =>
   window.open(DISCORD_INVITE, '_blank', 'noopener'));
 
-document.getElementById('osGift').addEventListener('click', () => {
-  showPanel('Holiday cheer', `
-    <div style="text-align:center;padding:10px 0 4px">
-      <div style="font-size:44px">🎄❄️🎁</div>
-      <h2 style="font-family:Agbalumo,cursive;font-weight:400;color:var(--accent-2);margin:8px 0">Merry Christmas!</h2>
-      <p>Thanks for using Blox OS this year. May your holidays be bright, your games be fun, and your browsing be smooth.</p>
-      <p style="font-size:11px;color:var(--muted-2)">Snowfall is on by default — toggle it in Settings → Appearance.</p>
-      <div class="setting-actions" style="justify-content:center">
-        <a class="pill-btn primary" href="${DISCORD_INVITE}" target="_blank" rel="noopener">Join our Discord ↗</a>
-      </div>
-    </div>`);
+/* ---------------- Holiday Hub: countdown & advent ---------------- */
+
+const ADVENT_KEY = 'bloxos.advent';
+const ADVENT_MESSAGES = [
+  'Ho ho ho! Your first gift: free games for everyone.',
+  'Tip: press / anywhere to jump straight to game search.',
+  'Try a random game — you might find a new favourite.',
+  'Cloud titles are waiting. Open the Cloud tab to explore.',
+  'Blox AI can help with coding, writing and learning.',
+  'Bookmark a page with Ctrl+D to find it later.',
+  'Movies & TV has a Christmas filter — try it!',
+  'Snow too busy? Turn it down in Settings → Appearance.',
+  'Proxy browsing works best on lightweight sites.',
+  'Save games with the star so your library grows.',
+  'The boot screen has a secret holiday message.',
+  'Incognito mode keeps your history clean.',
+  'Fullscreen a game for the best experience.',
+  'Join the Discord community for more holiday cheer.',
+  'Try a new theme: Cyan, Violet, Green or Slate.',
+  'Reviews are shared — leave one if you like Blox OS.',
+  'Reader mode helps on static CDN links.',
+  'Ctrl+L takes you straight to the address bar.',
+  'A little festive fact: snowflakes are unique — so is your library.',
+  'Check the Featured rail for today’s picks.',
+  'Top Rated movies are a great holiday watch.',
+  'Custom CSS lets you restyle Blox OS yourself.',
+  'Almost Christmas — share your links with friends!',
+  'Merry Christmas! Thanks for celebrating with Blox OS. 🎄'
+];
+
+function getAdvent() {
+  try { const v = JSON.parse(localStorage.getItem(ADVENT_KEY)); return Array.isArray(v) ? v : []; }
+  catch { return []; }
+}
+
+function renderAdvent() {
+  const opened = getAdvent();
+  document.getElementById('adventGrid').innerHTML = ADVENT_MESSAGES.map((msg, i) => `
+    <button class="advent-door ${opened.includes(i) ? 'opened' : ''}" data-advent="${i}" title="Open gift ${i + 1}">
+      <span>${opened.includes(i) ? '🎁' : '🎄'}</span><small>${opened.includes(i) ? 'Opened' : 'Day ' + (i + 1)}</small>
+    </button>`).join('');
+  document.getElementById('adventProgress').textContent = `${opened.length} / 24 opened`;
+  if (opened.length) {
+    const last = opened[opened.length - 1];
+    document.getElementById('holidayTip').textContent = ADVENT_MESSAGES[last];
+  }
+}
+
+document.getElementById('adventGrid').addEventListener('click', (e) => {
+  const door = e.target.closest('[data-advent]');
+  if (!door) return;
+  const i = Number(door.dataset.advent);
+  const opened = getAdvent();
+  if (!opened.includes(i)) {
+    opened.push(i);
+    localStorage.setItem(ADVENT_KEY, JSON.stringify(opened));
+  }
+  renderAdvent();
+  playClick();
 });
+
+function syncSnowButton() {
+  const on = loadSettings().snow !== false;
+  document.getElementById('holidaySnowBtn').textContent = on ? '❄ Snow: On' : '❄ Snow: Off';
+}
+document.getElementById('holidaySnowBtn').addEventListener('click', () => {
+  saveSettings({ snow: loadSettings().snow === false });
+  syncSnowButton();
+  renderSettings();
+});
+
+function updateCountdown() {
+  const now = new Date();
+  let target = new Date(now.getFullYear(), 11, 25, 0, 0, 0);
+  if (now > target) target = new Date(now.getFullYear() + 1, 11, 25, 0, 0, 0);
+  const diff = Math.max(0, target - now);
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+  document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+  document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+}
+
+function updateDash() {
+  const now = new Date();
+  document.getElementById('dashDate').textContent = now.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
+  const hour = now.getHours();
+  document.getElementById('dashGreeting').textContent =
+    hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  if (onlineData) document.getElementById('dashOnline').textContent = onlineData.online ?? '—';
+}
 
 document.addEventListener('click', (e) => {
   const play = e.target.closest('[data-play]');
@@ -3373,6 +3638,7 @@ async function updateOnline() {
       const data = await res.json();
       onlineData = { ...data, local: false };
       document.getElementById('onlineCount').textContent = data.online ?? '—';
+      updateDash();
       return;
     }
   } catch { /* static hosting — use local presence below */ }
@@ -3387,6 +3653,7 @@ async function updateOnline() {
     localStorage.setItem('bloxos.localPresence', JSON.stringify(list));
     onlineData = { online: list.length, connections: list.length, users: [], local: true };
     document.getElementById('onlineCount').textContent = list.length;
+    updateDash();
   } catch {
     document.getElementById('onlineCount').textContent = '—';
   }
@@ -3512,6 +3779,7 @@ Games:     ${origin}/#games
 Cloud:     ${origin}/#cloud
 AI:        ${origin}/#ai
 Movies:    ${origin}/#movies
+Holiday:   ${origin}/#holiday
 Browse:    ${origin}/#browse
 
 Discord:   ${DISCORD_INVITE}
@@ -3629,8 +3897,10 @@ function createSnow() {
       layer.appendChild(flake);
     }
   }
-  fill(document.getElementById('snowLayer'), 'snowflake', 42);
-  fill(document.getElementById('bootSnow'), 'boot-flake', 26);
+  const density = loadSettings().snowDensity || 'normal';
+  const count = density === 'light' ? 18 : density === 'heavy' ? 72 : 42;
+  fill(document.getElementById('snowLayer'), 'snowflake', count);
+  fill(document.getElementById('bootSnow'), 'boot-flake', Math.round(count * 0.6));
 }
 
 /* ---------------- Init ---------------- */
@@ -3644,6 +3914,12 @@ if (!localStorage.getItem('bloxos.christmas2026')) {
 }
 createSnow();
 applySettings();
+syncSnowButton();
+updateCountdown();
+updateDash();
+renderAdvent();
+setInterval(updateCountdown, 1000);
+setInterval(updateDash, 60000);
 loadBrowserData();
 renderBrowserExtras();
 renderTabs();
