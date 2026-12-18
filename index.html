@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- BLOXOS-BUILD-V30-FULL-REVAMP -->
+<!-- BLOXOS-BUILD-V33-MORE-PREMIUM -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blox OS — Christmas Edition</title>
@@ -829,6 +829,218 @@ html[data-theme="christmas"] .side-btn.holiday { animation: giftPulse 2.2s ease-
 @keyframes giftPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
 html[data-theme="christmas"] .countdown-card { border-color: #c9a24d; background: linear-gradient(120deg, #102a1a, #0d2416); }
 
+/* ---------- Premium ---------- */
+.premium-shell { height: 100%; overflow-y: auto; padding: 34px 36px 80px; }
+.premium-hero {
+  position: relative; overflow: hidden; border: 1px solid #c9a24d; border-radius: 18px;
+  padding: 34px 28px; margin-bottom: 22px; text-align: center;
+  background:
+    radial-gradient(600px 220px at 50% -40%, rgba(255,209,102,.22), transparent 70%),
+    linear-gradient(140deg, #0d2416, #14331f 60%, #102a1a);
+}
+.premium-glow {
+  position: absolute; inset: -40% -10% auto; height: 320px; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,209,102,.18), transparent);
+  animation: premiumGlow 6s ease-in-out infinite;
+}
+@keyframes premiumGlow { 0%,100% { opacity: .55; transform: translateY(0); } 50% { opacity: 1; transform: translateY(12px); } }
+.premium-crown { font-size: 40px; line-height: 1; filter: drop-shadow(0 6px 18px rgba(255,209,102,.5)); }
+.premium-hero .page-title { font-family: Agbalumo, cursive; font-size: 38px; font-weight: 400; margin: 6px 0 8px; color: #fff; }
+.premium-hero p { color: #cfe6d6; font-size: 13px; max-width: 54ch; margin: 0 auto 14px !important; }
+.premium-price { display: flex; align-items: baseline; justify-content: center; gap: 5px; margin-bottom: 16px; }
+.premium-price strong { font-family: Agbalumo, cursive; font-size: 42px; font-weight: 400; color: #ffd166; }
+.premium-price span { color: #a6cfb3; font-size: 12px; }
+.premium-actions { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.premium-status {
+  font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+  background: rgba(0,0,0,.25); color: #a6cfb3;
+}
+.premium-status.active { border-color: #ffd166; color: #ffd166; background: rgba(255,209,102,.12); }
+.premium-fineprint { display: block; margin-top: 12px; font-size: 10.5px; color: #86ab93; }
+.premium-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
+.premium-card {
+  display: flex; flex-direction: column; gap: 4px; padding: 16px;
+  border: 1px solid var(--border); border-radius: 13px; background: var(--surface);
+  transition: .18s;
+}
+.premium-card:hover { transform: translateY(-3px); border-color: #c9a24d; }
+.premium-card span { font-size: 24px; }
+.premium-card strong { font-size: 12.5px; color: var(--text); }
+.premium-card small { font-size: 10.5px; color: var(--muted); line-height: 1.4; }
+.premium-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+.premium-col { border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; background: var(--surface); }
+.premium-col.featured { border-color: #c9a24d; background: linear-gradient(160deg, #102a1a, #14331f); box-shadow: 0 12px 34px rgba(0,0,0,.28); }
+.premium-col h3 { margin: 0 0 12px; font-size: 14px; color: var(--text); }
+.premium-col.featured h3 { color: #ffd166; }
+.premium-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.premium-col li { position: relative; padding-left: 20px; font-size: 11.5px; color: var(--muted); }
+.premium-col li::before { content: '✓'; position: absolute; left: 0; color: #4ade80; font-weight: 700; }
+.premium-col.featured li { color: #d9f0e1; }
+.premium-col.featured li strong { color: #fff; }
+.premium-activate { border: 1px dashed var(--border); border-radius: 14px; padding: 18px; background: var(--surface); }
+.premium-activate label { font-size: 12px; color: var(--text); }
+.premium-activate .setting-control { margin-top: 10px; }
+.premium-activate small { display: block; margin-top: 10px; font-size: 10.5px; color: var(--muted-2); }
+.premium-badge {
+  font-size: 10px; font-weight: 800; letter-spacing: .1em; padding: 4px 9px; border-radius: 6px;
+  border: 1px solid var(--border); color: var(--muted); background: var(--surface-2);
+}
+.premium-badge.active { border-color: #ffd166; color: #0b1c12; background: linear-gradient(120deg, #ffd166, #f4b942); }
+.swatch.aurora { background: linear-gradient(135deg, #061a2b, #06b6d4, #a78bfa); }
+.swatch.candy { background: linear-gradient(135deg, #1a0a10, #e63946, #fff); }
+.swatch.gold { background: linear-gradient(135deg, #0a0a08, #c9a24d, #ffd166); }
+.swatch.premium-locked { position: relative; opacity: .75; font-size: 10px; }
+.swatch.premium-locked:hover { opacity: 1; }
+.side-btn.premium { color: #ffd166; }
+
+/* Premium themes */
+:root[data-theme="aurora"] {
+  --bg: #04121d; --bg-2: #030d16; --bar: #071e2e; --bar-2: #0b2a3f;
+  --surface: #0a2234; --surface-2: #0f2f47; --border: #1d4a68; --border-soft: #163a53;
+  --text: #e6f7ff; --muted: #8fbdd4; --muted-2: #6494ab;
+  --accent: #22d3ee; --accent-2: #a78bfa; --accent-soft: rgba(34,211,238,.18);
+}
+:root[data-theme="candy"] {
+  --bg: #170910; --bg-2: #12060c; --bar: #2a0f19; --bar-2: #3a1422;
+  --surface: #2b1019; --surface-2: #3d1724; --border: #6b2437; --border-soft: #521b2b;
+  --text: #fff0f3; --muted: #e3a9b6; --muted-2: #b97e8b;
+  --accent: #e63946; --accent-2: #ffd166; --accent-soft: rgba(230,57,70,.2);
+}
+:root[data-theme="gold"] {
+  --bg: #0b0a06; --bg-2: #080704; --bar: #171308; --bar-2: #221c0d;
+  --surface: #1d180b; --surface-2: #2a2311; --border: #4d3f1c; --border-soft: #3a2f15;
+  --text: #fff8e6; --muted: #c4ae7c; --muted-2: #94815a;
+  --accent: #c9a24d; --accent-2: #ffd166; --accent-soft: rgba(201,162,77,.2);
+}
+
+/* Holiday hub additions */
+.holiday-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+.holiday-stats > div {
+  text-align: center; padding: 12px 8px; border: 1px solid var(--border);
+  border-radius: 12px; background: var(--surface);
+}
+.holiday-stats strong { display: block; font-family: Agbalumo, cursive; font-weight: 400; font-size: 22px; color: var(--accent-2); }
+.holiday-stats span { font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.advent-door.locked { opacity: .5; cursor: not-allowed; }
+.advent-door.locked:hover { transform: none; border-color: var(--border); }
+.advent-door.opened span { animation: giftPop .4s ease; }
+@keyframes giftPop { 0% { transform: scale(.4) rotate(-14deg); } 70% { transform: scale(1.18) rotate(6deg); } 100% { transform: scale(1); } }
+.holiday-tip.reveal { color: var(--accent-2); animation: tipReveal .45s ease; }
+@keyframes tipReveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.holiday-premium-note {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  margin-top: 20px; padding: 16px 18px; border-radius: 14px;
+  border: 1px solid #c9a24d; background: linear-gradient(120deg, rgba(255,209,102,.08), transparent);
+}
+.holiday-premium-note > span { font-size: 26px; }
+.holiday-premium-note > div { flex: 1; min-width: 200px; }
+.holiday-premium-note strong { display: block; font-size: 12.5px; color: var(--text); }
+.holiday-premium-note small { font-size: 11px; color: var(--muted); }
+.holiday-picks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.holiday-picks button {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  padding: 16px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); text-align: left; transition: .18s;
+}
+.holiday-picks button:hover { transform: translateY(-3px); border-color: #c9a24d; background: var(--surface-2); }
+.holiday-picks span { font-size: 24px; }
+.holiday-picks strong { font-size: 12px; }
+.holiday-picks small { font-size: 10.5px; color: var(--muted); line-height: 1.4; }
+
+/* Movie posters with graceful fallback when images are blocked */
+.movie-art { position: relative; background: var(--surface-2); }
+.movie-art .music-art-fallback {
+  position: absolute; inset: 0; display: grid; place-items: center; font-size: 34px;
+  aspect-ratio: 2 / 3; background: linear-gradient(160deg, var(--surface-2), var(--surface));
+}
+.movie-art img { position: relative; z-index: 1; display: block; }
+
+/* Movie provider */
+.movie-provider-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; font-size: 11px; color: var(--muted); }
+.movie-provider-row select { padding: 6px 8px; border-radius: 8px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-size: 11px; }
+.movie-card.saved::after { content: '♥'; }
+
+/* ---------- More Premium: scenes, accents, badges ---------- */
+.theme-swatches { flex-wrap: wrap; }
+.scene-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+body[data-scene="aurora"] .scene-layer {
+  background:
+    radial-gradient(60% 45% at 20% 20%, rgba(34,211,238,.32), transparent 65%),
+    radial-gradient(50% 40% at 80% 30%, rgba(167,139,250,.30), transparent 65%),
+    radial-gradient(55% 45% at 50% 85%, rgba(74,222,128,.24), transparent 65%);
+  background-size: 170% 170%;
+  animation: auroraDrift 18s ease-in-out infinite alternate;
+}
+@keyframes auroraDrift { 0% { background-position: 0% 0%; } 100% { background-position: 100% 65%; } }
+body[data-scene="snowfall"] .scene-layer {
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.6) 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(185,225,255,.45) 1px, transparent 1.6px),
+    radial-gradient(60% 60% at 50% 10%, rgba(120,180,255,.2), transparent 70%);
+  background-size: 120px 120px, 74px 74px, 100% 100%;
+  animation: frostFall 14s linear infinite;
+}
+@keyframes frostFall { from { background-position: 0 0, 0 0, center; } to { background-position: 0 120px, 32px 148px, center; } }
+body[data-scene="gold"] .scene-layer {
+  background-image:
+    radial-gradient(circle, rgba(255,209,102,.55) 1.4px, transparent 2px),
+    radial-gradient(60% 55% at 72% 22%, rgba(255,170,60,.2), transparent 70%),
+    radial-gradient(50% 50% at 24% 76%, rgba(201,162,77,.18), transparent 70%);
+  background-size: 90px 90px, 100% 100%, 100% 100%;
+  animation: goldDrift 16s linear infinite;
+}
+@keyframes goldDrift { from { background-position: 0 0, center, center; } to { background-position: 46px -90px, center, center; } }
+body[data-scene="stars"] .scene-layer {
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.85) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(180,200,255,.65) 1px, transparent 1.5px),
+    radial-gradient(70% 60% at 50% 100%, rgba(60,90,180,.24), transparent 70%);
+  background-size: 160px 140px, 220px 200px, 100% 100%;
+  animation: starTwinkle 5s ease-in-out infinite alternate;
+}
+@keyframes starTwinkle { from { opacity: .45; } to { opacity: 1; } }
+body.reduce-motion .scene-layer { animation: none; }
+
+.accent-swatches { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.accent-swatch {
+  width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer;
+  background: var(--c, var(--accent)); color: var(--muted); font-size: 9px; font-weight: 700; padding: 0;
+}
+.accent-swatch.default { width: auto; padding: 0 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+.accent-swatch:hover { border-color: var(--text); }
+.accent-swatch.active { border-color: var(--text); transform: scale(1.08); box-shadow: 0 0 0 3px var(--accent-soft); }
+.accent-swatch.premium-locked { position: relative; opacity: .6; font-size: 0; }
+.accent-swatch.premium-locked::after {
+  content: '🔒'; font-size: 10px; position: absolute; inset: 0; display: grid; place-items: center;
+  background: rgba(0,0,0,.35); border-radius: 50%;
+}
+.accent-swatch.premium-locked:hover { opacity: 1; }
+
+.scene-chips { display: flex; gap: 7px; flex-wrap: wrap; }
+.scene-chips button {
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  border-radius: 999px; padding: 7px 12px; font-size: 11px;
+}
+.scene-chips button:hover { color: var(--text); border-color: var(--accent); }
+.scene-chips button.active { border-color: var(--accent); color: var(--text); background: var(--accent-soft); }
+.scene-chips button.premium-locked { opacity: .65; }
+.scene-chips button.premium-locked:hover { opacity: 1; }
+
+.premium-chip { display: inline-block; font-size: 11px; margin-left: 2px; filter: drop-shadow(0 0 4px rgba(255,209,102,.5)); }
+.dash-plan {
+  font-size: 10px; font-weight: 800; letter-spacing: .05em; padding: 3px 8px; border-radius: 999px;
+  background: linear-gradient(120deg, #ffd166, #f4b942); color: #1a1204;
+}
+body.is-premium .os-brand {
+  background: linear-gradient(135deg, rgba(255,209,102,.24), transparent);
+  box-shadow: 0 0 16px rgba(255,209,102,.3);
+}
+body.is-premium .side-btn.premium { color: #ffd166; }
+@media (max-width: 640px) {
+  .scene-chips, .accent-swatches { max-width: 100%; }
+}
+
 /* ---------- Responsive ---------- */
 /* ---------- Cloud catalog ---------- */
 .cloud-page { height: 100%; overflow-y: auto; padding: 34px 26px 60px; }
@@ -955,6 +1167,10 @@ html[data-theme="christmas"] .countdown-card { border-color: #c9a24d; background
   .quick-tools { grid-template-columns: repeat(2, 1fr); }
   .advent-grid { grid-template-columns: repeat(4, 1fr); }
   .countdown-grid strong { font-size: 19px; }
+  .premium-grid, .holiday-picks { grid-template-columns: repeat(2, 1fr); }
+  .premium-compare { grid-template-columns: 1fr; }
+  .holiday-stats { grid-template-columns: repeat(2, 1fr); }
+  .premium-hero .page-title { font-size: 30px; }
 }
 
 </style>
@@ -972,7 +1188,7 @@ html[data-theme="christmas"] .countdown-card { border-color: #c9a24d; background
     <div class="boot-bg-b" id="bootBgB">B.</div>
     <div class="boot-hex" id="bootHex">01001000 01000101 01001100 01001100 01001111<br>01000011 01001001 01000100 01000101 01010010<br>01000011 01001111 01010010 01000101 01000001</div>
     <div class="boot-terminal" id="bootTerminal">
-      <div>&gt; BLOX OS CHRISTMAS BOOT v1.12 🎄</div>
+      <div>&gt; BLOX OS CHRISTMAS BOOT v1.15 🎄</div>
       <div>&gt; HANGING THE LIGHTS ............. OK</div>
       <div>&gt; CHECKING KERNEL INTEGRITY ....... OK</div>
       <div>&gt; DECRYPTING HOLIDAY CHEER ........ LOADED</div>
@@ -998,7 +1214,7 @@ html[data-theme="christmas"] .countdown-card { border-color: #c9a24d; background
       <div class="boot-hint">or click anywhere · ❄</div>
     </div>
     <div class="boot-corner top">BLOX OS // CHRISTMAS BOOT</div>
-    <div class="boot-corner bottom">V1.12 · CHRISTMAS EDITION</div>
+    <div class="boot-corner bottom">V1.15 · PREMIUM EDITION</div>
   </div>
 
   <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
@@ -1071,6 +1287,9 @@ html[data-theme="christmas"] .countdown-card { border-color: #c9a24d; background
         <button class="side-btn" data-view="movies" data-tip="Movies &amp; TV" aria-label="Movies and TV">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></svg>
         </button>
+        <button class="side-btn premium" data-view="premium" data-tip="Premium" aria-label="Premium">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l4 4 5-7 5 7 4-4v10H3z"/><path d="M3 19h18"/></svg>
+        </button>
         <button class="side-btn" id="osReviews" data-tip="Reviews" aria-label="Reviews">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 18.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg>
         </button>
@@ -1087,12 +1306,13 @@ html[data-theme="christmas"] .countdown-card { border-color: #c9a24d; background
       </aside>
 
       <div class="os-content">
+        <div class="scene-layer" id="sceneLayer" aria-hidden="true"></div>
         <button class="online-pill" id="onlinePill" title="See who's online"><span class="online-dot"></span> Online: <span id="onlineCount">—</span></button>
 
         <!-- ===== START PAGE ===== -->
         <section id="view-home" class="view active">
           <div class="dash-strip">
-            <div><span class="dash-dot"></span><strong id="dashGreeting">Welcome back</strong><span id="dashDate"></span></div>
+            <div><span class="dash-dot"></span><strong id="dashGreeting">Welcome back</strong><span id="dashDate"></span><span class="dash-plan" id="dashPlan" hidden>👑 Premium</span></div>
             <div class="dash-stats">
               <span><strong>1,172</strong> games</span>
               <span><strong>485</strong> cloud titles</span>
@@ -1222,8 +1442,100 @@ html[data-theme="christmas"] .countdown-card { border-color: #c9a24d; background
               </div>
             </div>
             <div class="advent-head"><strong>Advent calendar</strong><span id="adventProgress">0 / 24 opened</span></div>
+            <div class="holiday-stats">
+              <div><strong id="holidayDays">0</strong><span>days to Christmas</span></div>
+              <div><strong id="holidayUnlocked">0</strong><span>doors unlocked</span></div>
+              <div><strong id="holidayOpened">0</strong><span>gifts opened</span></div>
+              <div><strong id="holidayPremium">Free</strong><span>your plan</span></div>
+            </div>
             <div class="advent-grid" id="adventGrid"></div>
             <div class="holiday-tip" id="holidayTip">Pick a numbered door to reveal your holiday surprise.</div>
+            <div class="holiday-premium-note">
+              <span>👑</span>
+              <div><strong>Want every door today?</strong><small>Premium opens all 24 Advent doors instantly, plus heavy snow and exclusive themes.</small></div>
+              <button class="pill-btn primary" data-view="premium">Go Premium</button>
+            </div>
+            <div class="advent-head" style="margin-top:26px"><strong>Santa's picks</strong><span>Hand-picked for the holidays</span></div>
+            <div class="holiday-picks">
+              <button data-holiday-pick="games"><span>🎮</span><strong>Play something festive</strong><small>Search the game catalog for holiday titles.</small></button>
+              <button data-holiday-pick="christmas-movies"><span>🎬</span><strong>Christmas movies</strong><small>Open the holiday filter in Movies &amp; TV.</small></button>
+              <button data-holiday-pick="cloud"><span>☁️</span><strong>Cloud games</strong><small>Stream instantly — no install.</small></button>
+              <button data-holiday-pick="random"><span>🎲</span><strong>Surprise me</strong><small>Jump into a random game.</small></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== PREMIUM ===== -->
+        <section id="view-premium" class="view">
+          <div class="premium-shell">
+            <div class="premium-hero">
+              <div class="premium-glow" aria-hidden="true"></div>
+              <div class="premium-crown">👑</div>
+              <div class="tag">Blox OS Premium</div>
+              <h2 class="page-title">Get more from Blox OS.</h2>
+              <p>Premium is unlocked with an access code that you get straight from me. No subscription, no payment — just enter your code and everything opens instantly.</p>
+              <div class="premium-actions">
+                <a class="pill-btn primary" href="https://discord.gg/NQzVKXG6p" target="_blank" rel="noopener">Ask me for a code ↗</a>
+                <span class="premium-status" id="premiumStatus">Free plan</span>
+              </div>
+              <small class="premium-fineprint">Codes are handed out personally — on Discord and to friends. One code unlocks Premium on this device.</small>
+            </div>
+
+            <div class="premium-grid">
+              <div class="premium-card"><span>🎄</span><strong>All Advent doors</strong><small>Open any holiday door, any day.</small></div>
+              <div class="premium-card"><span>❄️</span><strong>Heavy snow</strong><small>Turn snowfall up to the maximum.</small></div>
+              <div class="premium-card"><span>🎬</span><strong>HD posters</strong><small>Larger artwork in Movies &amp; TV.</small></div>
+              <div class="premium-card"><span>💾</span><strong>Bigger library</strong><small>Save 500 games and movies instead of 50.</small></div>
+              <div class="premium-card"><span>🎨</span><strong>Premium themes</strong><small>Aurora, Candy Cane and Midnight Gold.</small></div>
+              <div class="premium-card"><span>✨</span><strong>AI boost</strong><small>No 45-second wait and 60 messages an hour.</small></div>
+              <div class="premium-card"><span>🌌</span><strong>Animated scenes</strong><small>Aurora, Frostfall, Golden Dust and Starfield backgrounds.</small></div>
+              <div class="premium-card"><span>🌈</span><strong>Custom accent colors</strong><small>Recolor the whole OS with 6 exclusive accents.</small></div>
+              <div class="premium-card"><span>🤖</span><strong>AI personas</strong><small>🎅 Santa, 📚 Tutor, 💻 Coder and 📖 Storyteller modes.</small></div>
+              <div class="premium-card"><span>🗂️</span><strong>Unlimited tabs</strong><small>Keep as many tabs open as you like.</small></div>
+              <div class="premium-card"><span>🔓</span><strong>Extra movie mirrors</strong><small>Videasy, VidLink and VixSrc playback providers.</small></div>
+              <div class="premium-card"><span>👑</span><strong>Premium badge</strong><small>A crown on your dashboard and a glowing brand mark.</small></div>
+            </div>
+
+            <div class="premium-compare">
+              <div class="premium-col">
+                <h3>Free</h3>
+                <ul>
+                  <li>Full game &amp; cloud catalog</li>
+                  <li>Proxy browser + bookmarks</li>
+                  <li>Movies &amp; TV with watchlist</li>
+                  <li>Advent doors unlock by date</li>
+                  <li>Light &amp; normal snow</li>
+                  <li>15 AI messages an hour</li>
+                  <li>Up to 6 open tabs</li>
+                  <li>6 standard movie mirrors</li>
+                </ul>
+              </div>
+              <div class="premium-col featured">
+                <h3>Premium <span>👑</span></h3>
+                <ul>
+                  <li>Everything in Free</li>
+                  <li><strong>All 24 Advent doors instantly</strong></li>
+                  <li><strong>Heavy snowfall</strong></li>
+                  <li><strong>HD posters &amp; 500 saved titles</strong></li>
+                  <li><strong>3 exclusive themes + 6 custom accent colors</strong></li>
+                  <li><strong>4 animated wallpaper scenes</strong></li>
+                  <li><strong>AI personas + 60 messages, no cooldown</strong></li>
+                  <li><strong>Unlimited tabs</strong></li>
+                  <li><strong>Videasy, VidLink &amp; VixSrc movie mirrors</strong></li>
+                  <li><strong>Premium badge on your dashboard</strong></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="premium-activate">
+              <label>Have a code? Enter it here to unlock Premium
+                <div class="setting-control">
+                  <input id="premiumKey" placeholder="BLOX-XXXX-XXXX" autocomplete="off" />
+                  <button class="pill-btn primary" id="premiumActivate">Unlock Premium</button>
+                </div>
+              </label>
+              <small id="premiumNote">Codes come from me — ask on Discord (button above) or in person. Once entered, Premium stays active on this device.</small>
+            </div>
           </div>
         </section>
 
@@ -1237,6 +1549,7 @@ html[data-theme="christmas"] .countdown-card { border-color: #c9a24d; background
               <button class="settings-tab" data-settings-tab="privacy">Tab &amp; privacy</button>
               <button class="settings-tab" data-settings-tab="browser">Browser</button>
               <button class="settings-tab" data-settings-tab="library">Library</button>
+              <button class="settings-tab" data-settings-tab="premium">Premium</button>
               <button class="settings-tab" data-settings-tab="advanced">Advanced</button>
               <button class="settings-tab" data-settings-tab="links">Share links</button>
             </nav>
@@ -1253,6 +1566,31 @@ html[data-theme="christmas"] .countdown-card { border-color: #c9a24d; background
                     <button data-theme="green" class="swatch green" title="Green"></button>
                     <button data-theme="slate" class="swatch slate" title="Slate"></button>
                     <button data-theme="christmas" class="swatch christmas" title="Christmas">🎄</button>
+                    <button data-theme="aurora" data-label="Aurora" class="swatch aurora premium-locked" title="Aurora — Premium">🔒</button>
+                    <button data-theme="candy" data-label="Candy Cane" class="swatch candy premium-locked" title="Candy Cane — Premium">🔒</button>
+                    <button data-theme="gold" data-label="Midnight Gold" class="swatch gold premium-locked" title="Midnight Gold — Premium">🔒</button>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div><strong>Accent color <span class="premium-chip">👑</span></strong><span>Override the theme accent with your own color</span></div>
+                  <div class="accent-swatches" id="accentSwatches">
+                    <button data-accent="" data-label="Theme default" class="accent-swatch default active" title="Theme default">Auto</button>
+                    <button data-accent="#e63946" data-label="Crimson" class="accent-swatch premium-locked" style="--c:#e63946" title="Crimson — Premium"></button>
+                    <button data-accent="#ffb703" data-label="Gold" class="accent-swatch premium-locked" style="--c:#ffb703" title="Gold — Premium"></button>
+                    <button data-accent="#22d3ee" data-label="Cyan" class="accent-swatch premium-locked" style="--c:#22d3ee" title="Cyan — Premium"></button>
+                    <button data-accent="#a78bfa" data-label="Violet" class="accent-swatch premium-locked" style="--c:#a78bfa" title="Violet — Premium"></button>
+                    <button data-accent="#4ade80" data-label="Emerald" class="accent-swatch premium-locked" style="--c:#4ade80" title="Emerald — Premium"></button>
+                    <button data-accent="#f472b6" data-label="Rose" class="accent-swatch premium-locked" style="--c:#f472b6" title="Rose — Premium"></button>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div><strong>Wallpaper scene <span class="premium-chip">👑</span></strong><span>Animated ambient scenes behind the workspace</span></div>
+                  <div class="scene-chips" id="sceneChips">
+                    <button data-scene="" class="active">None</button>
+                    <button data-scene="aurora" data-label="Aurora">🔒 Aurora</button>
+                    <button data-scene="snowfall" data-label="Frostfall">🔒 Frostfall</button>
+                    <button data-scene="gold" data-label="Golden Dust">🔒 Golden Dust</button>
+                    <button data-scene="stars" data-label="Starfield">🔒 Starfield</button>
                   </div>
                 </div>
                 <div class="setting-row">
@@ -1369,6 +1707,20 @@ html[data-theme="christmas"] .countdown-card { border-color: #c9a24d; background
                   <input id="settingTmdbKey" type="text" placeholder="Leave blank to use the shared demo key" />
                 </div>
                 <div class="setting-row">
+                  <div><strong>Movie provider</strong><span>Mirror used for playback — switch if one is blocked</span></div>
+                  <select id="settingMovieProvider">
+                    <option value="vidfast">VidFast</option>
+                    <option value="vidsrc">VidSrc</option>
+                    <option value="vidsrc-to">VidSrc.to</option>
+                    <option value="2embed">2Embed</option>
+                    <option value="embed-su">Embed.su</option>
+                    <option value="superembed">SuperEmbed</option>
+                    <option value="videasy" data-premium="1">Videasy 👑</option>
+                    <option value="vidlink" data-premium="1">VidLink 👑</option>
+                    <option value="vixsrc" data-premium="1">VixSrc 👑</option>
+                  </select>
+                </div>
+                <div class="setting-row">
                   <div><strong>In-app proxy on CDN</strong><span>Try rendering sites inside the app instead of a new tab (may look unstyled)</span></div>
                   <label class="switch"><input type="checkbox" id="settingInAppProxy" /><span></span></label>
                 </div>
@@ -1383,6 +1735,26 @@ html[data-theme="christmas"] .countdown-card { border-color: #c9a24d; background
                 <div class="setting-row"><div><strong>AI chats</strong><span id="statChats">0</span></div><button class="pill-btn" id="clearAiChats">Clear</button></div>
                 <div class="setting-row"><div><strong>Reviews</strong><span id="statReviews">0</span></div><button class="pill-btn" id="clearReviews">Clear local reviews</button></div>
                 <div class="setting-actions"><button class="pill-btn primary" id="exportData">Export data</button></div>
+              </div>
+
+              <div class="settings-panel" data-settings-panel="premium">
+                <h2>Premium</h2>
+                <p class="settings-lead">Premium is unlocked with an access code that the owner hands out personally.</p>
+                <div class="setting-row">
+                  <div><strong>Current plan</strong><span id="settingPremiumStatus">Free</span></div>
+                  <span class="premium-badge" id="settingPremiumBadge">FREE</span>
+                </div>
+                <div class="setting-row column">
+                  <div><strong>Access code</strong><span>Enter a code to activate Premium on this device</span></div>
+                  <div class="setting-control">
+                    <input id="settingPremiumKey" type="text" placeholder="BLOX-XXXX-XXXX" autocomplete="off" />
+                    <button class="pill-btn primary" id="settingPremiumActivate">Unlock Premium</button>
+                  </div>
+                </div>
+                <div class="setting-actions">
+                  <button class="pill-btn" id="settingPremiumDeactivate">Remove Premium from this device</button>
+                </div>
+                <p class="settings-note">Need a code? Ask the owner on Discord. Codes are checked in the browser, or by <code>server.js</code> when self-hosting.</p>
               </div>
 
               <div class="settings-panel" data-settings-panel="advanced">
@@ -1435,6 +1807,13 @@ html[data-theme="christmas"] .countdown-card { border-color: #c9a24d; background
               <div class="ai-side-bottom">
                 <label>Provider<select id="aiProvider"><option>Blox AI</option></select></label>
                 <label>Model<select id="aiModel"><option value="openai">Aya / OpenAI</option><option value="mistral">Mistral</option></select></label>
+                <label>Persona <span class="premium-chip">👑</span><select id="aiPersona">
+                  <option value="default">Default</option>
+                  <option value="santa" data-premium="1">🎅 Santa</option>
+                  <option value="tutor" data-premium="1">📚 Tutor</option>
+                  <option value="coder" data-premium="1">💻 Coder</option>
+                  <option value="storyteller" data-premium="1">📖 Storyteller</option>
+                </select></label>
                 <div class="ai-usage">
                   <div class="usage-head"><span>Usage</span><span id="aiUsagePct">0%</span></div>
                   <div class="bar"><span id="aiUsageBar"></span></div>
@@ -1509,7 +1888,7 @@ html[data-theme="christmas"] .countdown-card { border-color: #c9a24d; background
 
         <div class="os-status">
           <span>Ping: <strong>20ms</strong></span>
-          <span>V1.12</span>
+          <span>V1.15</span>
         </div>
       </div>
     </div>
@@ -1530,6 +1909,7 @@ html[data-theme="christmas"] .countdown-card { border-color: #c9a24d; background
   <div class="movie-fs" id="movieFullscreen" hidden>
     <div class="movie-fs-bar"><strong id="movieFsTitle">Now playing</strong>
       <div style="display:flex;gap:8px">
+        <a class="pill-btn" id="movieFsOpen" href="#" target="_blank" rel="noopener">↗ New tab</a>
         <button class="pill-btn" id="movieFsNative">⛶ Native fullscreen</button>
         <button class="pill-btn primary" id="movieFsClose">✕ Close</button>
       </div>
@@ -1828,6 +2208,7 @@ const views = {
   cloud: document.getElementById('view-cloud'),
   movies: document.getElementById('view-movies'),
   holiday: document.getElementById('view-holiday'),
+  premium: document.getElementById('view-premium'),
   settings: document.getElementById('view-settings'),
   ai: document.getElementById('view-ai'),
   browse: document.getElementById('view-browse'),
@@ -1854,6 +2235,7 @@ function updateAddress() {
     : tab.view === 'cloud' ? 'blox://cloud'
     : tab.view === 'movies' ? 'blox://movies'
     : tab.view === 'holiday' ? 'blox://holiday'
+    : tab.view === 'premium' ? 'blox://premium'
     : tab.view === 'ai' ? 'blox://ai'
     : tab.view === 'settings' ? 'blox://settings'
     : 'blox://browser';
@@ -1879,7 +2261,7 @@ function setView(name, { push = true } = {}) {
   tab.view = name;
   if (name !== 'browse') tab.url = null;
   tab.title = name === 'games' ? 'Games' : name === 'cloud' ? 'Cloud'
-    : name === 'movies' ? 'Movies' : name === 'holiday' ? 'Holiday Hub' : name === 'ai' ? 'AI' : name === 'settings' ? 'Settings' : name === 'home' ? 'Home'
+    : name === 'movies' ? 'Movies' : name === 'holiday' ? 'Holiday Hub' : name === 'premium' ? 'Premium' : name === 'ai' ? 'AI' : name === 'settings' ? 'Settings' : name === 'home' ? 'Home'
     : prettyHost(tab.url || '') || 'Browser';
 
   Object.entries(views).forEach(([key, el]) => el.classList.toggle('active', key === name));
@@ -1890,6 +2272,7 @@ function setView(name, { push = true } = {}) {
   if (name === 'settings') renderSettings();
   if (name === 'movies') enterMovies();
   if (name === 'holiday') renderAdvent();
+  if (name === 'premium') renderPremium();
   renderTabs();
   updateAddress();
   renderBrowserExtras();
@@ -1929,13 +2312,20 @@ function setActiveTab(id) {
   if (tab.view === 'settings') renderSettings();
   if (tab.view === 'movies') enterMovies();
   if (tab.view === 'holiday') renderAdvent();
+  if (tab.view === 'premium') renderPremium();
   renderTabs();
   updateAddress();
   renderBrowserExtras();
   syncBrowserIntro();
 }
 
+const FREE_TAB_LIMIT = 6;
+function freeTabLimitReached() { return !isPremium() && tabs.length >= FREE_TAB_LIMIT; }
 document.getElementById('newTabBtn').addEventListener('click', () => {
+  if (freeTabLimitReached()) {
+    showPanel('Tab limit reached', `<p>The Free plan keeps up to ${FREE_TAB_LIMIT} tabs open at once. Close a tab — or unlock <strong>Premium</strong> for unlimited tabs.</p><div class="setting-actions"><button class="pill-btn primary" data-view="premium">See Premium</button></div>`);
+    return;
+  }
   tabs.push({ id: tabSeq++, title: 'Home', view: 'home', url: null });
   activeTabId = tabs[tabs.length - 1].id;
   setView('home');
@@ -1945,6 +2335,14 @@ document.getElementById('newTabBtn').addEventListener('click', () => {
 document.querySelector('.os-sidebar').addEventListener('click', (e) => {
   const btn = e.target.closest('.side-btn[data-view]');
   if (btn) setView(btn.dataset.view);
+});
+// Quick tools, premium CTAs and any other [data-view] buttons.
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-view]');
+  if (!btn || btn.closest('.os-sidebar')) return;
+  e.preventDefault();
+  if (btn.closest('#infoModal')) closeModal('infoModal');
+  setView(btn.dataset.view);
 });
 
 document.getElementById('osBrand').addEventListener('click', () => setView('home'));
@@ -2764,6 +3162,10 @@ document.getElementById('saveGameBtn').addEventListener('click', () => {
   if (!currentGame) return;
   const saved = getSaved();
   const i = saved.indexOf(currentGame.id);
+  if (i === -1 && saved.length >= libraryLimit()) {
+    showPanel('Library full', `<p>You've saved ${saved.length} games — the free plan holds ${FREE_LIBRARY_LIMIT}. Premium raises it to ${PREMIUM_LIBRARY_LIMIT}.</p><div class="setting-actions"><button class="pill-btn primary" data-view="premium">See Premium</button></div>`);
+    return;
+  }
   if (i === -1) saved.push(currentGame.id); else saved.splice(i, 1);
   saveSaved(saved);
   updateSaveButton();
@@ -2852,7 +3254,6 @@ document.getElementById('addGameForm').addEventListener('submit', (e) => {
 /* ---------------- Movies & TV ---------------- */
 
 const TMDB_DEMO_KEY = '3a73619bbb8fc6d47742d1b5b2b707b5';
-const TMDB_IMG = 'https://image.tmdb.org/t/p/w500';
 let moviesFilter = 'all';
 let moviesQuery = '';
 let movieCache = [];
@@ -2867,10 +3268,17 @@ function toggleWatchlist(item) {
   const list = getWatchlist();
   const i = list.findIndex((m) => String(m.id) === String(item.id));
   if (i >= 0) list.splice(i, 1);
-  else list.unshift({ id: item.id, title: item.title || item.name, name: item.name,
-    poster_path: item.poster_path, media_type: item.media_type, vote_average: item.vote_average,
-    release_date: item.release_date, first_air_date: item.first_air_date, overview: item.overview });
-  localStorage.setItem(WATCHLIST_KEY, JSON.stringify(list.slice(0, 100)));
+  else {
+    if (list.length >= libraryLimit()) {
+      showPanel('Watchlist full', `<p>You've saved ${list.length} titles. The free plan holds ${FREE_LIBRARY_LIMIT}; Premium raises it to ${PREMIUM_LIBRARY_LIMIT}.</p><div class="setting-actions"><button class="pill-btn primary" data-view="premium">See Premium</button></div>`);
+      return false;
+    }
+    list.unshift({ id: item.id, title: item.title || item.name, name: item.name,
+      poster_path: item.poster_path, media_type: item.media_type, vote_average: item.vote_average,
+      release_date: item.release_date, first_air_date: item.first_air_date, overview: item.overview });
+  }
+  localStorage.setItem(WATCHLIST_KEY, JSON.stringify(list.slice(0, libraryLimit())));
+  return true;
 }
 
 function tmdbKey() {
@@ -2878,23 +3286,103 @@ function tmdbKey() {
   catch { return TMDB_DEMO_KEY; }
 }
 
+/* Playback mirrors — switch in the movie dialog if one is blocked. */
+const MOVIE_PROVIDERS = {
+  vidfast: { label: 'VidFast', url: (id, t, s, e) => t === 'movie' ? `https://vidfast.vc/movie/${id}` : `https://vidfast.vc/tv/${id}/${s}/${e}` },
+  vidsrc: { label: 'VidSrc', url: (id, t, s, e) => t === 'movie' ? `https://vidsrc.xyz/embed/movie?tmdb=${id}` : `https://vidsrc.xyz/embed/tv?tmdb=${id}&season=${s}&episode=${e}` },
+  'vidsrc-to': { label: 'VidSrc.to', url: (id, t, s, e) => t === 'movie' ? `https://vidsrc.to/embed/movie/${id}` : `https://vidsrc.to/embed/tv/${id}/${s}/${e}` },
+  '2embed': { label: '2Embed', url: (id, t, s, e) => t === 'movie' ? `https://www.2embed.cc/embed/${id}` : `https://www.2embed.cc/embedtv/${id}&s=${s}&e=${e}` },
+  'embed-su': { label: 'Embed.su', url: (id, t, s, e) => t === 'movie' ? `https://embed.su/embed/movie/${id}` : `https://embed.su/embed/tv/${id}/${s}/${e}` },
+  superembed: { label: 'SuperEmbed', url: (id, t, s, e) => t === 'movie' ? `https://multiembed.mov/?video_id=${id}&tmdb=1` : `https://multiembed.mov/?video_id=${id}&tmdb=1&s=${s}&e=${e}` },
+  videasy: { label: 'Videasy', premium: true, url: (id, t, s, e) => t === 'movie' ? `https://player.videasy.net/movie/${id}` : `https://player.videasy.net/tv/${id}/${s}/${e}` },
+  vidlink: { label: 'VidLink', premium: true, url: (id, t, s, e) => t === 'movie' ? `https://vidlink.pro/movie/${id}` : `https://vidlink.pro/tv/${id}/${s}/${e}` },
+  vixsrc: { label: 'VixSrc', premium: true, url: (id, t, s, e) => t === 'movie' ? `https://vixsrc.to/movie/${id}` : `https://vixsrc.to/tv/${id}/${s}/${e}` },
+};
+
+function movieProvider() {
+  const p = loadSettings().movieProvider || 'vidfast';
+  const provider = MOVIE_PROVIDERS[p];
+  if (!provider || (provider.premium && !isPremium())) return 'vidfast';
+  return p;
+}
+function watchUrlFor(id, type, provider = movieProvider()) {
+  const p = MOVIE_PROVIDERS[provider] || MOVIE_PROVIDERS.vidfast;
+  return p.url(id, type, 1, 1);
+}
+function posterUrl(path) {
+  if (!path) return '';
+  return 'https://image.tmdb.org/t/p/' + (isPremium() ? 'w780' : 'w500') + path;
+}
+
+/* Built-in catalog used when TMDB (or its images) can't be reached. */
+const MOVIE_FALLBACK = [
+  { id: 771, media_type: 'movie', title: 'Home Alone', release_date: '1990-11-16', vote_average: 7.4, overview: 'An eight-year-old troublemaker must protect his house from a pair of burglars when he is accidentally left home alone by his family during Christmas vacation.' },
+  { id: 10719, media_type: 'movie', title: 'Elf', release_date: '2003-11-07', vote_average: 6.7, overview: 'When young Buddy falls into Santa\'s gift sack on Christmas Eve, he\'s transported back to the North Pole and raised as an elf.' },
+  { id: 5255, media_type: 'movie', title: 'The Polar Express', release_date: '2004-11-10', vote_average: 6.8, overview: 'A young boy embarks on a magical adventure to the North Pole on the Polar Express.' },
+  { id: 508, media_type: 'movie', title: 'Love Actually', release_date: '2003-09-07', vote_average: 7.1, overview: 'Follows seemingly unrelated people as they navigate their love lives in the weeks leading up to Christmas.' },
+  { id: 1581, media_type: 'movie', title: 'The Holiday', release_date: '2006-12-08', vote_average: 7.1, overview: 'Two women from different countries swap homes for the holidays and find unexpected romance.' },
+  { id: 562, media_type: 'movie', title: 'Die Hard', release_date: '1988-07-20', vote_average: 7.8, overview: 'An NYPD officer tries to save his wife and others taken hostage by German terrorists during a Christmas party.' },
+  { id: 508965, media_type: 'movie', title: 'Klaus', release_date: '2019-11-08', vote_average: 8.2, overview: 'A selfish postman is sent to a frozen town in the North, where he discovers a reclusive toymaker named Klaus.' },
+  { id: 9479, media_type: 'movie', title: 'The Nightmare Before Christmas', release_date: '1993-10-29', vote_average: 7.8, overview: 'Jack Skellington, king of Halloween Town, discovers Christmas Town and tries to bring Christmas to his own town.' },
+  { id: 8871, media_type: 'movie', title: 'How the Grinch Stole Christmas', release_date: '2000-11-17', vote_average: 6.8, overview: 'The Grinch lives a solitary life with his dog Max, until he decides to impersonate Santa Claus.' },
+  { id: 360920, media_type: 'movie', title: 'The Grinch', release_date: '2018-11-09', vote_average: 6.9, overview: 'A grumpy Grinch plots to ruin Christmas for the villagers of Whoville.' },
+  { id: 11395, media_type: 'movie', title: 'The Santa Clause', release_date: '1994-11-11', vote_average: 6.6, overview: 'When a man inadvertently kills Santa on Christmas Eve, he finds himself magically recruited to take his place.' },
+  { id: 850, media_type: 'movie', title: 'A Christmas Story', release_date: '1983-11-18', vote_average: 7.4, overview: 'A young boy in the 1940s sets his sights on getting a Red Ryder BB gun for Christmas.' },
+  { id: 109445, media_type: 'movie', title: 'Frozen', release_date: '2013-11-27', vote_average: 7.4, overview: 'When Queen Elsa uses her power to turn things into ice, her sister Anna teams up with a mountaineer to break the spell.' },
+  { id: 783723, media_type: 'movie', title: 'Spirited', release_date: '2022-11-11', vote_average: 6.9, overview: 'The Ghost of Christmas Present selects a darkly-comedic soul as his next target for redemption.' },
+  { id: 9273, media_type: 'movie', title: 'Jingle All the Way', release_date: '1996-11-22', vote_average: 5.8, overview: 'A devoted father goes on a frantic Christmas Eve search for the hottest action figure.' },
+  { id: 1668, media_type: 'tv', name: 'Friends', first_air_date: '1994-09-22', vote_average: 8.4, overview: 'Six friends navigate life, love and work in Manhattan.' },
+  { id: 2316, media_type: 'tv', name: 'The Office', first_air_date: '2005-03-24', vote_average: 8.6, overview: 'A mockumentary following the everyday lives of office employees at a paper company in Scranton, Pennsylvania.' },
+  { id: 66732, media_type: 'tv', name: 'Stranger Things', first_air_date: '2016-07-15', vote_average: 8.6, overview: 'When a young boy vanishes, a small town uncovers a mystery involving secret experiments and supernatural forces.' },
+  { id: 1396, media_type: 'tv', name: 'Breaking Bad', first_air_date: '2008-01-20', vote_average: 8.9, overview: 'A chemistry teacher diagnosed with cancer partners with a former student to secure his family\'s future.' },
+];
+
+function fallbackMovies(path) {
+  const q = new URLSearchParams((path.split('?')[1] || ''));
+  const query = (q.get('query') || '').trim().toLowerCase();
+  let list = MOVIE_FALLBACK.slice();
+  if (path.startsWith('/movie/')) list = list.filter((m) => m.media_type === 'movie');
+  else if (path.startsWith('/tv/')) list = list.filter((m) => m.media_type === 'tv');
+  else if (path.startsWith('/movie/top_rated')) list.sort((a, b) => b.vote_average - a.vote_average);
+  if (query) list = list.filter((m) => `${m.title || ''} ${m.name || ''} ${m.overview || ''}`.toLowerCase().includes(query));
+  const page = Number(q.get('page') || 1);
+  return page === 1 ? list : [];
+}
+
 async function tmdb(path) {
-  const url = 'https://api.themoviedb.org/3' + path +
-    (path.includes('?') ? '&' : '?') + 'api_key=' + encodeURIComponent(tmdbKey()) + '&language=en-US';
-  const res = await fetch(url);
-  if (!res.ok) throw new Error('TMDB ' + res.status + ' — add your own key in Settings → Browser');
-  const data = await res.json();
-  return data.results || [];
+  const key = encodeURIComponent(tmdbKey());
+  const suffix = (path.includes('?') ? '&' : '?') + 'api_key=' + key + '&language=en-US';
+  const direct = 'https://api.themoviedb.org/3' + path + suffix;
+  const targets = [];
+  if (!STATIC_MODE) targets.push('api/tmdb' + path + suffix);
+  targets.push(direct);
+  targets.push('https://corsproxy.io/?url=' + encodeURIComponent(direct));
+  targets.push('https://api.allorigins.win/raw?url=' + encodeURIComponent(direct));
+  let lastErr = null;
+  for (const url of targets) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('TMDB ' + res.status);
+      const data = await res.json();
+      if (Array.isArray(data.results)) return data.results;
+      throw new Error('Unexpected TMDB response');
+    } catch (err) { lastErr = err; }
+  }
+  const fallback = fallbackMovies(path);
+  if (fallback.length) return fallback;
+  throw new Error((lastErr ? lastErr.message + '. ' : '') + 'Add your own TMDB key in Settings → Browser if this keeps happening.');
 }
 
 function movieCardHtml(item) {
   const type = item.media_type || (item.title ? 'movie' : 'tv');
   const title = item.title || item.name || 'Untitled';
   const date = (item.release_date || item.first_air_date || '').slice(0, 4);
-  const poster = item.poster_path ? TMDB_IMG + item.poster_path : '';
+  const poster = posterUrl(item.poster_path);
   return `<div class="movie-card ${isWatchlisted(item.id) ? 'saved' : ''}" data-movie-id="${escapeAttr(item.id)}" data-movie-type="${type}">
-    ${poster ? `<img src="${escapeAttr(poster)}" alt="" loading="lazy" onerror="this.style.opacity='0'" />`
-      : '<div class="music-art-fallback">🎬</div>'}
+    <div class="movie-art">
+      <div class="music-art-fallback">${type === 'movie' ? '🎬' : '📺'}</div>
+      ${poster ? `<img src="${escapeAttr(poster)}" alt="" loading="lazy" onerror="this.remove()" />` : ''}
+    </div>
     <div class="info"><h3>${escapeHtml(title)}</h3><span>${type === 'movie' ? 'Movie' : 'TV'} ${date}</span></div>
   </div>`;
 }
@@ -2955,35 +3443,69 @@ function openMovie(id) {
   if (!item) return;
   const type = item.media_type || (item.title ? 'movie' : 'tv');
   const title = item.title || item.name || 'Untitled';
-  const poster = item.poster_path ? TMDB_IMG + item.poster_path : '';
-  const watchUrl = type === 'movie'
-    ? 'https://vidfast.vc/movie/' + item.id
-    : 'https://vidfast.vc/tv/' + item.id + '/1/1';
+  const poster = posterUrl(item.poster_path);
+  let provider = movieProvider();
+  const providerOptions = Object.entries(MOVIE_PROVIDERS)
+    .map(([k, v]) => {
+      const locked = !!v.premium && !isPremium();
+      return `<option value="${k}" ${k === provider ? 'selected' : ''} ${locked ? 'disabled' : ''}>${locked ? '🔒 ' : ''}${v.label}${v.premium ? ' 👑' : ''}</option>`;
+    }).join('');
   document.getElementById('movieDetail').innerHTML = `
     <div class="movie-detail-head">
-      ${poster ? `<img src="${escapeAttr(poster)}" alt="" />` : ''}
+      ${poster ? `<img src="${escapeAttr(poster)}" alt="" onerror="this.remove()" />` : ''}
       <div>
         <h2>${escapeHtml(title)}</h2>
         <div class="meta">${type === 'movie' ? 'Movie' : 'TV Show'} · ${escapeHtml((item.release_date || item.first_air_date || '').slice(0, 4))} · ★ ${Number(item.vote_average || 0).toFixed(1)}</div>
         <p>${escapeHtml(item.overview || 'No description available.')}</p>
         <div class="movie-detail-actions">
-          <a class="pill-btn primary" href="${escapeAttr(watchUrl)}" target="_blank" rel="noopener">▶ Watch ↗</a>
+          <a class="pill-btn primary" id="movieWatchBtn" href="${escapeAttr(watchUrlFor(item.id, type, provider))}" target="_blank" rel="noopener">▶ Watch ↗</a>
           <button class="pill-btn" id="movieSaveBtn">${isWatchlisted(item.id) ? '♥ Saved' : '♡ Save'}</button>
           <button class="pill-btn" id="movieFsBtn">⛶ Fullscreen</button>
+          <button class="pill-btn" id="movieProxyBtn">Open in Blox Browser</button>
           <button class="pill-btn" data-close="movieModal">Close</button>
+        </div>
+        <div class="movie-provider-row">
+          <span>Mirror blocked? Switch provider:</span>
+          <select id="movieProviderSelect">${providerOptions}</select>
+          <button class="pill-btn" id="movieProviderSave">Use for all movies</button>
         </div>
       </div>
     </div>`;
   document.getElementById('movieModal').hidden = false;
+  const watchBtn = document.getElementById('movieWatchBtn');
+  const providerSelect = document.getElementById('movieProviderSelect');
+  providerSelect.addEventListener('change', () => {
+    const choice = MOVIE_PROVIDERS[providerSelect.value];
+    if (choice && choice.premium && !isPremium()) {
+      providerSelect.value = provider;
+      showPanel('Extra mirrors are Premium', '<p>Videasy, VidLink and VixSrc are Premium playback providers.</p><div class="setting-actions"><button class="pill-btn primary" data-view="premium">See Premium</button></div>');
+      return;
+    }
+    provider = providerSelect.value;
+    watchBtn.href = watchUrlFor(item.id, type, provider);
+  });
+  document.getElementById('movieProviderSave').addEventListener('click', () => {
+    const choice = MOVIE_PROVIDERS[providerSelect.value];
+    if (choice && choice.premium && !isPremium()) return;
+    saveSettings({ movieProvider: providerSelect.value });
+    renderSettings();
+    showPanel('Default mirror saved', `<p><strong>${escapeHtml(choice.label)}</strong> will be used for every movie from now on.</p>`);
+  });
   document.getElementById('movieSaveBtn').addEventListener('click', (e) => {
-    toggleWatchlist(item);
+    if (toggleWatchlist(item) === false) return;
     e.target.textContent = isWatchlisted(item.id) ? '♥ Saved' : '♡ Save';
     if (activeTab().view === 'movies') renderMovies(1);
   });
   document.getElementById('movieFsBtn').addEventListener('click', () => {
     document.getElementById('movieFsTitle').textContent = title;
-    document.getElementById('movieFsFrame').src = watchUrl;
+    const fsUrl = watchUrlFor(item.id, type, provider);
+    document.getElementById('movieFsFrame').src = fsUrl;
+    document.getElementById('movieFsOpen').href = fsUrl;
     document.getElementById('movieFullscreen').hidden = false;
+  });
+  document.getElementById('movieProxyBtn').addEventListener('click', () => {
+    document.getElementById('movieModal').hidden = true;
+    loadUrl(watchUrlFor(item.id, type, provider));
   });
 }
 
@@ -3038,6 +3560,139 @@ function enterMovies() {
   if (!movieCache.length) renderMovies();
 }
 
+/* ---------------- Premium ---------------- */
+
+const PREMIUM_THEMES = ['aurora', 'candy', 'gold'];
+/* Access codes handed out by the owner. Add or change codes here (and in
+   server.js PREMIUM_KEYS if you self-host). Input is case-insensitive. */
+const PREMIUM_KEYS = [
+  'BLOX-XMAS-2026',
+  'BLOX-GIFT-2026',
+  'BLOX-BLOX-2026',
+  'BLOX-PINE-2026',
+  'BLOX-SNOW-2026',
+  'BLOX-SANTA-2026',
+];
+const FREE_LIBRARY_LIMIT = 50;
+const PREMIUM_LIBRARY_LIMIT = 500;
+
+function isPremium() {
+  try { return loadSettings().premium === true; } catch { return false; }
+}
+function isPremiumTheme(theme) { return PREMIUM_THEMES.includes(theme); }
+function libraryLimit() { return isPremium() ? PREMIUM_LIBRARY_LIMIT : FREE_LIBRARY_LIMIT; }
+
+async function verifyPremiumKey(raw) {
+  const key = String(raw || '').trim().toUpperCase();
+  if (!key) return false;
+  // When the Node server is running, let it check its own list (PREMIUM_KEYS env).
+  if (!STATIC_MODE) {
+    try {
+      const res = await fetch('api/premium/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key }),
+      });
+      if (res.ok) {
+        const ct = res.headers.get('content-type') || '';
+        if (ct.includes('application/json')) {
+          const data = await res.json();
+          if (typeof data.valid === 'boolean') return data.valid;
+        }
+      }
+    } catch { /* old server or offline — fall through to the local list */ }
+  }
+  return PREMIUM_KEYS.includes(key);
+}
+
+async function activatePremium(raw) {
+  const key = String(raw || '').trim().toUpperCase();
+  if (!key) return { ok: false, message: 'Enter the Premium access code first.' };
+  if (!(await verifyPremiumKey(key))) {
+    return { ok: false, message: "That code isn't valid. Check for typos or ask the owner for a code." };
+  }
+  saveSettings({ premium: true, premiumKey: key });
+  renderPremium(); renderSettings(); renderAdvent(); refreshSnow();
+  return { ok: true, message: 'Premium unlocked — enjoy! 🎄' };
+}
+
+function deactivatePremium() {
+  const s = loadSettings();
+  const patch = { premium: false, premiumKey: '' };
+  if (isPremiumTheme(s.theme)) patch.theme = 'christmas';
+  if (s.accent) patch.accent = '';
+  if (s.scene) patch.scene = '';
+  if (s.aiPersona && s.aiPersona !== 'default') patch.aiPersona = 'default';
+  const prov = MOVIE_PROVIDERS[s.movieProvider];
+  if (prov && prov.premium) patch.movieProvider = 'vidfast';
+  if (s.snowDensity === 'heavy') patch.snowDensity = 'normal';
+  saveSettings(patch);
+  renderPremium(); renderSettings(); renderAdvent(); refreshSnow();
+}
+
+function refreshSnow() {
+  const layer = document.getElementById('snowLayer');
+  if (!layer) return;
+  layer.innerHTML = '';
+  const boot = document.getElementById('bootSnow');
+  if (boot) boot.innerHTML = '';
+  createSnow();
+}
+
+function renderPremium() {
+  const s = loadSettings();
+  const active = s.premium === true;
+  const status = document.getElementById('premiumStatus');
+  if (status) {
+    status.textContent = active ? '👑 Premium active' : 'Free plan';
+    status.classList.toggle('active', active);
+  }
+  const badge = document.getElementById('settingPremiumBadge');
+  if (badge) { badge.textContent = active ? 'PREMIUM' : 'FREE'; badge.classList.toggle('active', active); }
+  const planLabel = document.getElementById('settingPremiumStatus');
+  if (planLabel) planLabel.textContent = active ? 'Premium — unlocked' : 'Free';
+  const keyInput = document.getElementById('premiumKey');
+  if (keyInput && active) keyInput.value = s.premiumKey || '';
+  const settingKey = document.getElementById('settingPremiumKey');
+  if (settingKey && active) settingKey.value = s.premiumKey || '';
+  const note = document.getElementById('premiumNote');
+  if (note) {
+    note.textContent = active
+      ? `Premium is active on this device (code: ${s.premiumKey || '—'}). Enjoy! 🎁`
+      : 'Codes come from me — ask on Discord (button above) or in person. Once entered, Premium stays active on this device.';
+  }
+  if (typeof updateAiUsage === 'function') updateAiUsage();
+}
+
+document.getElementById('premiumActivate').addEventListener('click', async () => {
+  const note = document.getElementById('premiumNote');
+  const result = await activatePremium(document.getElementById('premiumKey').value);
+  note.textContent = result.message;
+  note.style.color = result.ok ? '#4ade80' : '#ff8b8b';
+  if (result.ok) playClick();
+});
+document.getElementById('premiumKey').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') document.getElementById('premiumActivate').click();
+});
+document.getElementById('settingPremiumActivate').addEventListener('click', async () => {
+  const result = await activatePremium(document.getElementById('settingPremiumKey').value);
+  showPanel(result.ok ? 'Premium unlocked' : 'Code not accepted', `<p>${escapeHtml(result.message)}</p>`);
+});
+document.getElementById('settingPremiumDeactivate').addEventListener('click', () => {
+  deactivatePremium();
+  showPanel('Premium', '<p>Premium has been removed from this device.</p>');
+});
+document.getElementById('settingMovieProvider').addEventListener('change', (e) => {
+  const choice = MOVIE_PROVIDERS[e.target.value];
+  if (choice && choice.premium && !isPremium()) {
+    e.target.value = movieProvider();
+    showPanel('Extra mirrors are Premium', '<p>Videasy, VidLink and VixSrc are Premium playback providers.</p><div class="setting-actions"><button class="pill-btn primary" data-view="premium">See Premium</button></div>');
+    return;
+  }
+  saveSettings({ movieProvider: e.target.value });
+  renderSettings();
+});
+
 /* ---------------- Settings ---------------- */
 
 const SETTINGS_KEY = 'bloxos.settings';
@@ -3047,6 +3702,8 @@ const DEFAULT_SETTINGS = {
   sounds: true, searchEngine: 'duckduckgo', inAppProxy: true,
   defaultView: 'home', bootEnabled: true, introEnabled: true,
   uiScale: 100, volume: 50, reduceMotion: false, highContrast: false, customCss: '', tmdbKey: '',
+  premium: false, premiumKey: '', movieProvider: 'vidfast',
+  accent: '', scene: '', aiPersona: 'default',
 };
 const DEFAULT_FAVICON = (document.querySelector('link[rel="icon"]') || {}).href || '';
 let panicVisible = false;
@@ -3063,9 +3720,25 @@ function saveSettings(patch) {
 }
 function applySettings() {
   const s = loadSettings();
-  document.documentElement.dataset.theme = s.theme;
+  const premium = isPremium();
+  const theme = isPremiumTheme(s.theme) && !premium ? 'christmas' : s.theme;
+  document.documentElement.dataset.theme = theme;
   const root = document.documentElement;
   root.style.setProperty('--wallpaper', s.wallpaper ? `url("${String(s.wallpaper).replace(/"/g, '')}")` : 'none');
+  const accent = premium ? String(s.accent || '') : '';
+  if (/^#[0-9a-f]{6}$/i.test(accent)) {
+    root.style.setProperty('--accent', accent);
+    root.style.setProperty('--accent-2', accent);
+    root.style.setProperty('--accent-soft', accent + '2e');
+  } else {
+    root.style.removeProperty('--accent');
+    root.style.removeProperty('--accent-2');
+    root.style.removeProperty('--accent-soft');
+  }
+  document.body.classList.toggle('is-premium', premium);
+  document.body.dataset.scene = premium && ['aurora', 'snowfall', 'gold', 'stars'].includes(s.scene) ? s.scene : '';
+  const dashPlan = document.getElementById('dashPlan');
+  if (dashPlan) dashPlan.hidden = !premium;
   document.body.classList.toggle('compact', !!s.compact);
   document.body.classList.toggle('no-snow', s.snow === false);
   document.body.classList.toggle('reduce-motion', !!s.reduceMotion);
@@ -3087,8 +3760,49 @@ function applySettings() {
 function renderSettings() {
   const s = loadSettings();
   document.querySelectorAll('.swatch').forEach((el) => el.classList.toggle('active', el.dataset.theme === s.theme));
+  document.querySelectorAll('.swatch[data-label]').forEach((el) => {
+    const unlocked = isPremium();
+    const label = el.dataset.label;
+    el.classList.toggle('premium-locked', !unlocked);
+    el.textContent = unlocked ? '' : '🔒';
+    el.title = unlocked ? label : label + ' — Premium';
+  });
+  const premium = isPremium();
   document.getElementById('settingSnow').checked = s.snow !== false;
-  document.getElementById('settingSnowDensity').value = s.snowDensity || 'normal';
+  document.getElementById('settingSnowDensity').value = s.snowDensity === 'heavy' && !premium ? 'normal' : (s.snowDensity || 'normal');
+  const heavyOpt = document.querySelector('#settingSnowDensity option[value="heavy"]');
+  if (heavyOpt) heavyOpt.textContent = premium ? 'Heavy' : 'Heavy 👑 Premium';
+  document.querySelectorAll('#accentSwatches .accent-swatch').forEach((el) => {
+    const locked = el.dataset.accent !== '' && !premium;
+    el.classList.toggle('premium-locked', locked);
+    el.classList.toggle('active', premium ? (el.dataset.accent || '') === (s.accent || '') : (el.dataset.accent || '') === '');
+    el.title = locked ? `${el.dataset.label} — Premium` : (el.dataset.label || 'Theme default');
+  });
+  document.querySelectorAll('#sceneChips button').forEach((el) => {
+    const locked = el.dataset.scene !== '' && !premium;
+    const label = el.dataset.label || 'None';
+    el.classList.toggle('premium-locked', locked);
+    el.classList.toggle('active', premium ? (el.dataset.scene || '') === (s.scene || '') : (el.dataset.scene || '') === '');
+    el.textContent = locked ? '🔒 ' + label : label;
+    el.title = locked ? `${label} — Premium` : label;
+  });
+  const personaSel = document.getElementById('aiPersona');
+  if (personaSel) {
+    [...personaSel.options].forEach((o) => {
+      if (!o.dataset.premium) return;
+      o.dataset.label = o.dataset.label || o.textContent;
+      o.disabled = !premium;
+      o.textContent = premium ? o.dataset.label : '🔒 ' + o.dataset.label;
+    });
+    personaSel.value = premium ? (s.aiPersona || 'default') : 'default';
+  }
+  document.querySelectorAll('#settingMovieProvider option').forEach((o) => {
+    if (!o.dataset.premium) return;
+    o.dataset.label = o.dataset.label || o.textContent;
+    o.disabled = !premium;
+    o.textContent = premium ? o.dataset.label : '🔒 ' + o.dataset.label;
+  });
+  document.getElementById('settingMovieProvider').value = movieProvider();
   document.getElementById('settingWallpaper').value = s.wallpaper || '';
   document.getElementById('settingCompact').checked = !!s.compact;
   document.getElementById('settingCloakTitle').value = s.cloakTitle || '';
@@ -3115,6 +3829,7 @@ function renderSettings() {
   let localReviews = [];
   try { localReviews = JSON.parse(localStorage.getItem(REVIEW_LOCAL_KEY) || '[]'); } catch {}
   document.getElementById('statReviews').textContent = localReviews.length + ' local reviews';
+  renderPremium();
 }
 
 document.querySelector('.settings-nav').addEventListener('click', (e) => {
@@ -3129,11 +3844,48 @@ document.querySelector('.settings-nav').addEventListener('click', (e) => {
 document.getElementById('themeSwatches').addEventListener('click', (e) => {
   const sw = e.target.closest('[data-theme]');
   if (!sw) return;
+  if (sw.dataset.label && !isPremium()) {
+    setView('premium');
+    return;
+  }
   saveSettings({ theme: sw.dataset.theme });
   renderSettings();
 });
+document.getElementById('accentSwatches').addEventListener('click', (e) => {
+  const sw = e.target.closest('[data-accent]');
+  if (!sw) return;
+  if (sw.dataset.accent && !isPremium()) {
+    showPanel('Custom accents are Premium', '<p>Recolor the whole OS with 6 exclusive accent colors — unlock Premium to use them.</p><div class="setting-actions"><button class="pill-btn primary" data-view="premium">See Premium</button></div>');
+    return;
+  }
+  saveSettings({ accent: sw.dataset.accent || '' });
+  renderSettings();
+});
+document.getElementById('sceneChips').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-scene]');
+  if (!btn) return;
+  if (btn.dataset.scene && !isPremium()) {
+    showPanel('Animated scenes are Premium', '<p>Unlock 4 ambient wallpaper scenes — Aurora, Frostfall, Golden Dust and Starfield — with Premium.</p><div class="setting-actions"><button class="pill-btn primary" data-view="premium">See Premium</button></div>');
+    return;
+  }
+  saveSettings({ scene: btn.dataset.scene || '' });
+  renderSettings();
+});
+document.getElementById('aiPersona').addEventListener('change', (e) => {
+  if (e.target.value !== 'default' && !isPremium()) {
+    e.target.value = 'default';
+    showPanel('AI personas are Premium', '<p>Unlock Santa, Tutor, Coder and Storyteller personas with Premium.</p><div class="setting-actions"><button class="pill-btn primary" data-view="premium">See Premium</button></div>');
+    return;
+  }
+  saveSettings({ aiPersona: e.target.value });
+});
 document.getElementById('settingSnow').addEventListener('change', (e) => saveSettings({ snow: e.target.checked }));
 document.getElementById('settingSnowDensity').addEventListener('change', (e) => {
+  if (e.target.value === 'heavy' && !isPremium()) {
+    e.target.value = loadSettings().snowDensity || 'normal';
+    showPanel('Heavy snow is Premium', '<p>Heavy snowfall is a Premium perk. Upgrade to unlock it — or pick Light or Normal.</p><div class="setting-actions"><button class="pill-btn primary" data-view="premium">See Premium</button></div>');
+    return;
+  }
   saveSettings({ snowDensity: e.target.value });
   const layer = document.getElementById('snowLayer');
   if (layer) layer.innerHTML = '';
@@ -3274,6 +4026,17 @@ const CLIENT_AI_SYSTEM = [
   'to harm, spy on, or exploit other people. Do not write such code even for "educational" framing.',
   'For those requests, reply with a brief refusal and offer a safe alternative. Otherwise be concise and kind.',
 ].join(' ');
+const AI_PERSONAS = {
+  default: '',
+  santa: 'Persona: Santa Claus. Be warm, jolly and encouraging, with light festive cheer, while still answering helpfully and accurately.',
+  tutor: 'Persona: a patient tutor. Explain step by step with simple examples, and end with a quick check for understanding.',
+  coder: 'Persona: a senior software engineer. Give clean working code, explain it briefly, and mention important edge cases.',
+  storyteller: 'Persona: a creative storyteller. Use vivid, imaginative language and narrative flair while staying clear and useful.',
+};
+function currentAiPersona() {
+  const p = isPremium() ? (loadSettings().aiPersona || 'default') : 'default';
+  return Object.prototype.hasOwnProperty.call(AI_PERSONAS, p) ? p : 'default';
+}
 let aiChats = [];
 let aiActiveId = null;
 let aiBusy = false;
@@ -3304,12 +4067,15 @@ function setAiUsage(u) { localStorage.setItem(AI_USAGE_KEY, JSON.stringify(u)); 
 
 function updateAiUsage() {
   const u = getAiUsage();
-  document.getElementById('aiRequests').textContent = `${u.requests} / 15`;
+  const limit = isPremium() ? 60 : 15;
+  document.getElementById('aiRequests').textContent = `${u.requests} / ${limit}`;
   document.getElementById('aiTokens').textContent = `${u.tokens.toLocaleString()} / 61K`;
-  const pct = Math.min(100, Math.round((u.requests / 15) * 100));
+  const pct = Math.min(100, Math.round((u.requests / limit) * 100));
   document.getElementById('aiUsagePct').textContent = pct + '%';
   document.getElementById('aiUsageBar').style.width = pct + '%';
-  document.getElementById('aiUsageNote').textContent = u.requests >= 15 ? 'Hourly limit reached' : '1 message / 45s on free tier';
+  document.getElementById('aiUsageNote').textContent = u.requests >= limit
+    ? 'Hourly limit reached'
+    : isPremium() ? '👑 Premium — no cooldown, 60 / hour' : '1 message / 45s on free tier';
 }
 
 function renderAiHistory() {
@@ -3336,6 +4102,8 @@ const AI_GREETING_HTML = `
       <button data-suggest="Explain quantum physics simply.">Explain quantum physics simply.</button>
       <button data-suggest="Give me a healthy dinner recipe.">Give me a healthy dinner recipe.</button>
       <button data-suggest="Help me debug a JavaScript function.">Help me debug a JavaScript function.</button>
+      <button data-suggest="Write a short Christmas story.">Write a short Christmas story.</button>
+      <button data-suggest="Suggest a festive coding side project.">Suggest a festive coding side project.</button>
     </div>
   </div>`;
 
@@ -3357,11 +4125,13 @@ function renderAiThread() {
 async function requestAi(messages, model, apiKey) {
   // Try our own backend first. On a static CDN (jsDelivr / GitHub Pages) the
   // API does not exist, so fall back to the free provider directly.
+  const persona = currentAiPersona();
+  const systemPrompt = CLIENT_AI_SYSTEM + (AI_PERSONAS[persona] ? ' ' + AI_PERSONAS[persona] : '');
   try {
     const res = await fetch('api/ai', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages, model, apiKey }),
+      body: JSON.stringify({ messages, model, apiKey, premium: isPremium(), persona }),
     });
     const ct = res.headers.get('content-type') || '';
     if (ct.includes('application/json')) {
@@ -3376,9 +4146,9 @@ async function requestAi(messages, model, apiKey) {
   // Static CDN fallback. Try the free provider directly first — it works from
   // real https origins (GitHub Pages / jsDelivr) with a 45s cooldown.
   const last = Number(localStorage.getItem('bloxos.aiLast') || 0);
-  const wait = 45000 - (Date.now() - last);
+  const wait = isPremium() ? 0 : 45000 - (Date.now() - last);
   if (wait > 0) {
-    throw new Error(`Free AI limit: one message every 45 seconds. Wait ${Math.ceil(wait / 1000)}s.`);
+    throw new Error(`Free AI limit: one message every 45 seconds. Wait ${Math.ceil(wait / 1000)}s — or go Premium to skip the wait.`);
   }
   localStorage.setItem('bloxos.aiLast', String(Date.now()));
   try {
@@ -3387,7 +4157,7 @@ async function requestAi(messages, model, apiKey) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: model === 'mistral' ? 'mistral' : 'openai',
-        messages: [{ role: 'system', content: CLIENT_AI_SYSTEM }, ...messages],
+        messages: [{ role: 'system', content: systemPrompt }, ...messages],
       }),
     });
     if (res.ok) {
@@ -3404,7 +4174,7 @@ async function requestAi(messages, model, apiKey) {
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
     body: JSON.stringify({
       model: 'llama-3.3-70b-versatile',
-      messages: [{ role: 'system', content: CLIENT_AI_SYSTEM }, ...messages],
+      messages: [{ role: 'system', content: systemPrompt }, ...messages],
       max_tokens: 1024,
     }),
   });
@@ -3419,8 +4189,9 @@ async function sendAiMessage(text) {
   if (aiBusy || !text.trim()) return;
   const chat = activeAiChat();
   const usage = getAiUsage();
-  if (usage.requests >= 15) {
-    chat.messages.push({ role: 'assistant', content: 'Hourly limit reached (15 requests). Please try again later.' });
+  const aiLimit = isPremium() ? 60 : 15;
+  if (usage.requests >= aiLimit) {
+    chat.messages.push({ role: 'assistant', content: `Hourly limit reached (${aiLimit} requests). Please try again later.` });
     saveAiChats(); renderAiThread();
     return;
   }
@@ -3544,34 +4315,97 @@ const ADVENT_MESSAGES = [
 ];
 
 function getAdvent() {
-  try { const v = JSON.parse(localStorage.getItem(ADVENT_KEY)); return Array.isArray(v) ? v : []; }
-  catch { return []; }
+  try {
+    const v = JSON.parse(localStorage.getItem(ADVENT_KEY));
+    const list = Array.isArray(v) ? v.filter((n) => Number.isInteger(n) && n >= 0 && n < 24) : [];
+    // Drop doors that are still date-locked (e.g. opened before a date-lock update).
+    const valid = list.filter((i) => adventState(i).unlocked);
+    if (valid.length !== list.length) localStorage.setItem(ADVENT_KEY, JSON.stringify(valid));
+    return valid;
+  } catch { return []; }
+}
+
+/* Advent doors unlock day by day: door N opens on December N. */
+function adventState(i) {
+  if (isPremium()) return { unlocked: true, premium: true };
+  const now = new Date();
+  const unlock = new Date(now.getFullYear(), 11, i + 1, 0, 0, 0);
+  const seasonOver = new Date(now.getFullYear(), 11, 26, 0, 0, 0);
+  if (now >= unlock || now >= seasonOver) return { unlocked: true, unlock };
+  return { unlocked: false, unlock, days: Math.max(1, Math.ceil((unlock - now) / 86400000)) };
 }
 
 function renderAdvent() {
   const opened = getAdvent();
-  document.getElementById('adventGrid').innerHTML = ADVENT_MESSAGES.map((msg, i) => `
-    <button class="advent-door ${opened.includes(i) ? 'opened' : ''}" data-advent="${i}" title="Open gift ${i + 1}">
-      <span>${opened.includes(i) ? '🎁' : '🎄'}</span><small>${opened.includes(i) ? 'Opened' : 'Day ' + (i + 1)}</small>
-    </button>`).join('');
+  let unlockedCount = 0;
+  document.getElementById('adventGrid').innerHTML = ADVENT_MESSAGES.map((msg, i) => {
+    const state = adventState(i);
+    if (state.unlocked) unlockedCount++;
+    const isOpened = opened.includes(i);
+    const cls = ['advent-door', isOpened ? 'opened' : '', state.unlocked ? '' : 'locked'].filter(Boolean).join(' ');
+    const icon = isOpened ? '🎁' : state.unlocked ? '🎄' : '🔒';
+    const label = isOpened ? 'Opened' : state.unlocked ? 'Day ' + (i + 1) : 'Dec ' + (i + 1);
+    const title = state.unlocked ? `Open gift ${i + 1}` : `Locked — opens Dec ${i + 1} (${state.days} day${state.days === 1 ? '' : 's'})`;
+    return `<button class="${cls}" data-advent="${i}" title="${title}" aria-label="${title}">
+      <span>${icon}</span><small>${label}</small>
+    </button>`;
+  }).join('');
   document.getElementById('adventProgress').textContent = `${opened.length} / 24 opened`;
-  if (opened.length) {
-    const last = opened[opened.length - 1];
-    document.getElementById('holidayTip').textContent = ADVENT_MESSAGES[last];
-  }
+  const daysEl = document.getElementById('holidayDays');
+  const unlockedEl = document.getElementById('holidayUnlocked');
+  const openedEl = document.getElementById('holidayOpened');
+  const planEl = document.getElementById('holidayPremium');
+  if (daysEl) daysEl.textContent = String(christmasCountdown().days).padStart(2, '0');
+  if (unlockedEl) unlockedEl.textContent = String(unlockedCount);
+  if (openedEl) openedEl.textContent = String(opened.length);
+  if (planEl) planEl.textContent = isPremium() ? 'Premium' : 'Free';
+}
+
+function showHolidayTip(text, reveal = true) {
+  const tip = document.getElementById('holidayTip');
+  tip.textContent = text;
+  tip.classList.remove('reveal');
+  if (reveal) { void tip.offsetWidth; tip.classList.add('reveal'); }
 }
 
 document.getElementById('adventGrid').addEventListener('click', (e) => {
   const door = e.target.closest('[data-advent]');
   if (!door) return;
   const i = Number(door.dataset.advent);
+  const state = adventState(i);
+  if (!state.unlocked) {
+    showHolidayTip(`🔒 Door ${i + 1} opens on December ${i + 1}${state.days ? ` — ${state.days} day${state.days === 1 ? '' : 's'} to go` : ''}. Premium members can open every door right now.`, false);
+    return;
+  }
   const opened = getAdvent();
   if (!opened.includes(i)) {
     opened.push(i);
+    opened.sort((a, b) => a - b);
     localStorage.setItem(ADVENT_KEY, JSON.stringify(opened));
   }
   renderAdvent();
+  showHolidayTip(`Day ${i + 1}: ${ADVENT_MESSAGES[i]}`);
   playClick();
+});
+
+document.querySelector('.holiday-picks').addEventListener('click', (e) => {
+  const pick = e.target.closest('[data-holiday-pick]');
+  if (!pick) return;
+  const kind = pick.dataset.holidayPick;
+  if (kind === 'games') {
+    setView('games');
+    const input = document.getElementById('gameSearch');
+    if (input) { input.value = 'christmas'; searchTerm = 'christmas'; renderGames(); input.focus(); }
+  } else if (kind === 'christmas-movies') {
+    setView('movies');
+    const chip = document.querySelector('[data-movies-filter="christmas"]');
+    if (chip) chip.click();
+  } else if (kind === 'cloud') {
+    setView('cloud');
+  } else if (kind === 'random') {
+    setView('games');
+    playRandomGame();
+  }
 });
 
 function syncSnowButton() {
@@ -3584,19 +4418,28 @@ document.getElementById('holidaySnowBtn').addEventListener('click', () => {
   renderSettings();
 });
 
-function updateCountdown() {
+function christmasCountdown() {
   const now = new Date();
   let target = new Date(now.getFullYear(), 11, 25, 0, 0, 0);
   if (now > target) target = new Date(now.getFullYear() + 1, 11, 25, 0, 0, 0);
-  const diff = Math.max(0, target - now);
-  const days = Math.floor(diff / 86400000);
-  const hours = Math.floor((diff % 86400000) / 3600000);
-  const mins = Math.floor((diff % 3600000) / 60000);
-  const secs = Math.floor((diff % 60000) / 1000);
-  document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
-  document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
-  document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
-  document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+  const diff = Math.max(0, target - Date.now());
+  return {
+    target,
+    days: Math.floor(diff / 86400000),
+    hours: Math.floor((diff % 86400000) / 3600000),
+    mins: Math.floor((diff % 3600000) / 60000),
+    secs: Math.floor((diff % 60000) / 1000),
+  };
+}
+
+function updateCountdown() {
+  const c = christmasCountdown();
+  document.getElementById('cdDays').textContent = String(c.days).padStart(2, '0');
+  document.getElementById('cdHours').textContent = String(c.hours).padStart(2, '0');
+  document.getElementById('cdMins').textContent = String(c.mins).padStart(2, '0');
+  document.getElementById('cdSecs').textContent = String(c.secs).padStart(2, '0');
+  const holidayDays = document.getElementById('holidayDays');
+  if (holidayDays) holidayDays.textContent = String(c.days).padStart(2, '0');
 }
 
 function updateDash() {
@@ -3897,7 +4740,8 @@ function createSnow() {
       layer.appendChild(flake);
     }
   }
-  const density = loadSettings().snowDensity || 'normal';
+  let density = loadSettings().snowDensity || 'normal';
+  if (density === 'heavy' && !isPremium()) density = 'normal';
   const count = density === 'light' ? 18 : density === 'heavy' ? 72 : 42;
   fill(document.getElementById('snowLayer'), 'snowflake', count);
   fill(document.getElementById('bootSnow'), 'boot-flake', Math.round(count * 0.6));
@@ -3915,6 +4759,7 @@ if (!localStorage.getItem('bloxos.christmas2026')) {
 createSnow();
 applySettings();
 syncSnowButton();
+renderPremium();
 updateCountdown();
 updateDash();
 renderAdvent();
